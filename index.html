@@ -242,6 +242,10 @@
   .sinfo:empty { display: none; }
   @keyframes shake { 0%,100% { transform: translateX(0); } 15% { transform: translateX(-10px); } 30% { transform: translateX(9px); } 45% { transform: translateX(-7px); } 60% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
   .shake { animation: shake .45s; }
+  input.tp-ok { font-weight: 800 !important; }
+  input.tp-bad { font-weight: 300 !important; }
+  body.kbd { padding-bottom: 60vh; }
+  body.kbd .sub, body.kbd .kpills, body.kbd .chars { display: none !important; }
   .kchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .kchips button { min-height: 40px; padding: 4px 10px; border-radius: 12px; font-size: .8rem; font-weight: 700; border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); }
   .kchips button.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
@@ -474,6 +478,7 @@
   <p class="gnote" id="syncStatus"></p>
   <div class="grow"><span>Konto</span><button class="tgl" id="syncBtn">Anmelden</button></div>
   <div class="gsec">ANZEIGE UND TON</div>
+  <div class="grow"><span>Tipphilfe: richtige Buchstaben fett</span><button class="tgl" id="typeHintToggle" aria-pressed="true">An</button></div>
   <div class="grow"><span>Englische Beispiele</span><button class="tgl" id="enToggle" aria-pressed="true">An</button></div>
   <div class="grow"><span>Ton (Wischen, Tagesziel, automatisches Vorlesen)</span><button class="tgl" id="soundToggle" aria-pressed="true">An</button></div>
   <div class="grow"><span>Darstellung</span><button class="tgl" id="modeToggle" aria-pressed="false">Daylight</button></div>
@@ -1209,9 +1214,48 @@ function tileStatus() {
     tl.innerHTML = '<i></i>' + (days === null ? 'noch nicht geübt' : days <= 0 ? 'heute geübt' : days === 1 ? 'gestern geübt' : 'vor ' + days + ' Tagen geübt') + (done ? ' · <b>Ziel ✓</b>' : '');
   });
 }
+// Tipphilfe (richtige Buchstaben fett) und Sprung ins nächste Feld
+const LS_TYPEHINT = 'schwedisch-app-typehint-v1';
+let typeHint = true; try { typeHint = localStorage.getItem(LS_TYPEHINT) !== 'off'; } catch (e) {}
+function renderTypeHint() { const b = $('typeHintToggle'); if (!b) return; b.textContent = typeHint ? 'An' : 'Aus'; b.setAttribute('aria-pressed', String(typeHint)); }
+const tnorm = s => String(s).toLowerCase().replace(/\s+/g, ' ').replace(/^\s+/, '');
+document.addEventListener('input', e => {
+  const inp = e.target; if (!inp || inp.tagName !== 'INPUT' || !inp.dataset.ans) return;
+  let ans = []; try { ans = JSON.parse(inp.dataset.ans); } catch (x) {}
+  const v = tnorm(inp.value);
+  inp.classList.remove('tp-ok', 'tp-bad');
+  if (typeHint && v) inp.classList.add(ans.some(a => tnorm(a).indexOf(v) === 0) ? 'tp-ok' : 'tp-bad');
+  if (v && ans.some(a => tnorm(a).trim() === v.trim())) {
+    const box = inp.closest('.scard') || inp.parentElement; if (!box) return;
+    const all = [].slice.call(box.querySelectorAll('input')).filter(x => !x.disabled && x.offsetParent !== null);
+    const nx = all.slice(all.indexOf(inp) + 1).find(x => !x.value.trim());
+    if (nx) setTimeout(() => { if (document.activeElement === inp) nx.focus(); }, 60);
+  }
+});
+// iPhone-Tastatur: Eingabefeld und Prüfen-Knopf sichtbar halten
+(function () {
+  const vv = window.visualViewport; if (!vv) return;
+  let t = null;
+  function fit() {
+    const kb = window.innerHeight - vv.height > 120 && document.activeElement && document.activeElement.tagName === 'INPUT';
+    document.body.classList.toggle('kbd', !!kb);
+    if (!kb) return;
+    const a = document.activeElement, view = a.closest('[id^="view"]'); if (!view) return;
+    const ctrl = [].slice.call(view.querySelectorAll('.controls')).find(c => !c.classList.contains('hidden') && c.offsetParent !== null);
+    const top = vv.offsetTop + 8, bottom = vv.offsetTop + vv.height - 8;
+    const ir = a.getBoundingClientRect(), cr = ctrl ? ctrl.getBoundingClientRect() : ir;
+    let dy = cr.bottom - bottom;
+    if (ir.top - dy < top + 40) dy = ir.top - top - 40;
+    if (Math.abs(dy) > 4) window.scrollBy(0, dy);
+  }
+  const later = () => { clearTimeout(t); t = setTimeout(fit, 120); };
+  vv.addEventListener('resize', later); vv.addEventListener('scroll', () => { if (!document.body.classList.contains('kbd')) later(); });
+  document.addEventListener('focusin', e => { if (e.target && e.target.tagName === 'INPUT') setTimeout(fit, 350); });
+  document.addEventListener('focusout', () => setTimeout(() => { if (!document.activeElement || document.activeElement.tagName !== 'INPUT') document.body.classList.remove('kbd'); }, 200));
+})();
 function renderSoundToggle() { const b = $('soundToggle'); b.textContent = soundOn ? 'An' : 'Aus'; b.setAttribute('aria-pressed', String(soundOn)); const m = $('kMute'); if (m) { m.textContent = soundOn ? '🔊' : '🔇'; m.setAttribute('aria-label', soundOn ? 'Ton ausschalten' : 'Ton einschalten'); m.setAttribute('aria-pressed', String(!soundOn)); } }
 function renderEnToggle() { const b = $('enToggle'); b.textContent = enOn ? 'An' : 'Aus'; b.setAttribute('aria-pressed', String(enOn)); }
-function renderGoalModal() { if (typeof ttsRenderSettings === 'function') ttsRenderSettings(); if (typeof kRevRender === 'function') kRevRender(); renderSoundToggle(); renderEnToggle(); renderMode(); renderUndelete(); $('gFv').textContent = streak.goalF; $('gSv').textContent = streak.goalS; $('gVv').textContent = streak.goalV; $('gWv').textContent = streak.goalW; $('gBv').textContent = streak.goalB; $('gPv').textContent = streak.goalP; $('gXv').textContent = streak.goalX; $('gJv').textContent = streak.goalJ; $('gOv').textContent = streak.goalO; $('gKv').textContent = streak.goalK; }
+function renderGoalModal() { renderTypeHint(); if (typeof ttsRenderSettings === 'function') ttsRenderSettings(); if (typeof kRevRender === 'function') kRevRender(); renderSoundToggle(); renderEnToggle(); renderMode(); renderUndelete(); $('gFv').textContent = streak.goalF; $('gSv').textContent = streak.goalS; $('gVv').textContent = streak.goalV; $('gWv').textContent = streak.goalW; $('gBv').textContent = streak.goalB; $('gPv').textContent = streak.goalP; $('gXv').textContent = streak.goalX; $('gJv').textContent = streak.goalJ; $('gOv').textContent = streak.goalO; $('gKv').textContent = streak.goalK; }
 function changeGoal(kind, delta) {
   const key = 'goal' + kind.toUpperCase(); streak[key] = Math.min(200, Math.max(5, streak[key] + delta));
   const e = peekDay(today()); if (e) { e['g' + kind] = streak[key]; }
@@ -1233,6 +1277,7 @@ $('gKm').addEventListener('click', () => changeGoal('k', -5)); $('gKp').addEvent
 $('gPm').addEventListener('click', () => changeGoal('p', -5)); $('gPp').addEventListener('click', () => changeGoal('p', 5));
 $('goalsBtn').addEventListener('click', () => { renderGoalModal(); $('goalScreen').style.display = 'flex'; $('goalScreen').scrollTop = 0; document.body.classList.add('modal'); });
 $('goalX').addEventListener('click', () => $('goalClose').click());
+$('typeHintToggle').addEventListener('click', () => { typeHint = !typeHint; try { localStorage.setItem(LS_TYPEHINT, typeHint ? 'on' : 'off'); } catch (e) {} renderTypeHint(); document.querySelectorAll('input.tp-ok, input.tp-bad').forEach(x => x.classList.remove('tp-ok', 'tp-bad')); });
 $('goalScreen').addEventListener('click', e => { if (e.target === $('goalScreen')) $('goalClose').click(); });
 $('goalClose').addEventListener('click', () => { $('goalScreen').style.display = 'none'; document.body.classList.remove('modal'); renderHome(); });
 
@@ -1459,7 +1504,7 @@ function renderSent() {
   sState = { attempts: 0, resolved: null };
   $('sCounter').textContent = ['Heute noch ' + S.queue.length, S.tag(S.queue[0]).replace(/ · $/, ''), EDITS.s[S.keys[S.queue[0]]] ? '✎ bearbeitet' : ''].filter(Boolean).join(' · ');
   $('sDe').textContent = t.de; setEn('sEn', t.en); $('sPre').textContent = t.pre; $('sPost').textContent = t.post;
-  sInput.value = ''; sInput.disabled = false; sInput.className = 'blank' + (t.ans.includes(' ') ? ' wide' : '');
+  sInput.value = ''; sInput.disabled = false; sInput.className = 'blank' + (t.ans.includes(' ') ? ' wide' : ''); sInput.dataset.ans = JSON.stringify([t.ans].concat(t.alt || []));
   sCard.className = 'scard'; setFeed(''); sInfo.textContent = '';
   $('sOpenRow').classList.remove('hidden'); $('sDoneRow').classList.add('hidden');
   $('sAgainBtn').classList.remove('rec'); $('sKnownBtn').classList.remove('rec');
@@ -1494,7 +1539,7 @@ function checkSent() {
   if (sState.attempts >= 2) { resolveSent('failed'); return; }
   shakeCard(); setFeed('Nicht ganz. Versuch es noch einmal.', 'bad'); sInput.focus(); sInput.select();
 }
-function revealSent() { if (sState.resolved || !S.queue.length) return; if (!sState.logged) { const t = sView(S.queue[0]); sState.logged = true; logAnswer({ src: 'sent', ans: t.ans.toLowerCase(), pick: '', ok: false, pre: t.pre, word: t.ans, post: t.post, de: t.de || '', en: t.en || '' }); } sState.attempts = 2; resolveSent('failed'); }
+function revealSent() { if (sState.resolved || !S.queue.length) return; if (sInput.value.trim() && judge(sInput.value, sView(S.queue[0])) !== 'wrong') { checkSent(); return; } if (!sState.logged) { const t = sView(S.queue[0]); sState.logged = true; logAnswer({ src: 'sent', ans: t.ans.toLowerCase(), pick: '', ok: false, pre: t.pre, word: t.ans, post: t.post, de: t.de || '', en: t.en || '' }); } sState.attempts = 2; resolveSent('failed'); }
 function hintSent() {
   if (sState.resolved || !S.queue.length) return;
   const st = sView(S.queue[0]); if (!(st.ci >= 0)) { setFeed('Für eigene Übungen gibt es keinen Hinweis.'); return; } const c = cards[st.ci], ps = c.q.split('\n');
@@ -2247,7 +2292,7 @@ function renderWork() {
   $('wCounter').textContent = 'Heute noch ' + W.queue.length + ' · ' + W.tag(W.queue[0]) + WFORMS[t.fm] + (EDITS.w[W.keys[W.queue[0]]] ? ' · ✎ bearbeitet' : '');
   $('wDe').textContent = t.de; setEn('wEn', t.en); $('wForm').textContent = WFORMS[t.fm].toUpperCase();
   $('wPre').textContent = t.pre; $('wPost').textContent = t.post;
-  wInput.value = ''; wInput.disabled = false; wInput.className = 'blank' + (t.ans.length > 8 ? ' wide' : '');
+  wInput.value = ''; wInput.disabled = false; wInput.className = 'blank' + (t.ans.length > 8 ? ' wide' : ''); wInput.dataset.ans = JSON.stringify([t.ans].concat(t.alt || []));
   wCard.className = 'scard'; wSetFeed(''); wInfo.textContent = '';
   $('wOpenRow').classList.remove('hidden'); $('wDoneRow').classList.add('hidden');
   $('wAgainBtn').classList.remove('rec'); $('wKnownBtn').classList.remove('rec');
@@ -2282,7 +2327,7 @@ function checkWork() {
   if (wState.attempts >= 2) { resolveWork('failed'); return; }
   wShake(); wSetFeed(verdict === 'accent' ? 'Fast – achte auf å, ä und ö. Versuch es noch einmal.' : 'Nicht ganz. Versuch es noch einmal.', 'bad'); wInput.focus(); wInput.select();
 }
-function revealWork() { if (wState.resolved || !W.queue.length) return; wState.attempts = 2; resolveWork('failed'); }
+function revealWork() { if (wState.resolved || !W.queue.length) return; if (wInput.value.trim() && judge(wInput.value, wView(W.queue[0])) === 'exact') { checkWork(); return; } wState.attempts = 2; resolveWork('failed'); }
 function hintWork() {
   if (wState.resolved || !W.queue.length) return;
   const t = wView(W.queue[0]), v = VERB_BY_SV[t.vb];
@@ -4209,7 +4254,7 @@ function drawRows() {
     if (r.st === 'none') { dd.textContent = '–'; dd.className = 'wait'; }
     else if (n === xState.pos) {
       const inp = document.createElement('input'); inp.id = 'xInput'; inp.type = 'text'; inp.setAttribute('autocomplete', 'off'); inp.setAttribute('autocapitalize', 'off'); inp.setAttribute('autocorrect', 'off'); inp.spellcheck = false; inp.setAttribute('enterkeyhint', 'done'); inp.setAttribute('aria-label', r.label);
-      inp.placeholder = r.k === 'part' ? 'en-Form / ett-Form / Plural' : r.k === 'imp' ? 'Befehlsform' : '';
+      inp.placeholder = r.k === 'part' ? 'en-Form / ett-Form / Plural' : r.k === 'imp' ? 'Befehlsform' : ''; inp.dataset.ans = JSON.stringify(r.ans || []);
       inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); xCheck(); } });
       dd.appendChild(inp);
     } else if (r.st === 'wait') { dd.appendChild(el('span', null, '…')); dd.className = 'wait'; }
@@ -4229,7 +4274,7 @@ function xCheck() {
   xSetFeed(verdict === 'accent' ? 'Fast – achte auf å, ä und ö.' : 'Nicht ganz. Versuch es noch einmal oder deck die Form auf.', 'bad');
   if (inp) { inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); inp.focus(); inp.select(); }
 }
-function xReveal() { if (!xState || xState.done || xState.pos < 0) return; xState.rows[xState.pos].st = 'shown'; xSetFeed(''); xAdvance(); }
+function xReveal() { if (!xState || xState.done || xState.pos < 0) return; { const inp = $('xInput'), r = xState.rows[xState.pos]; if (inp && inp.value.trim() && xJudge(inp.value, r.ans) === 'exact') { xCheck(); return; } } xState.rows[xState.pos].st = 'shown'; xSetFeed(''); xAdvance(); }
 function xFinish() {
   xState.done = true;
   const rows = xState.rows.filter(r => r.st !== 'none'), ok = rows.filter(r => r.st === 'ok').length, all = ok === rows.length;
@@ -4318,7 +4363,7 @@ function makeGQ(cfg) {
       const gi = Number(m[1]), g = it.gaps[gi], st = cur.res[gi];
       if (mode === 'type' && st === undefined) {
         const inp = document.createElement('input'); inp.className = 'blank gqin'; inp.dataset.gi = String(gi); inp.type = 'text'; ['autocomplete', 'autocapitalize', 'autocorrect'].forEach(x => inp.setAttribute(x, 'off')); inp.spellcheck = false; inp.setAttribute('enterkeyhint', 'done'); inp.setAttribute('aria-label', 'Lücke ' + (gi + 1));
-        inp.style.width = Math.max(7, g.a.length + 2) + 'ch';
+        inp.style.width = Math.max(7, g.a.length + 2) + 'ch'; inp.dataset.ans = JSON.stringify([g.a]);
         inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const all = [].slice.call(document.querySelectorAll('#' + k + 'Sv input')); const n = all.indexOf(inp); if (n < all.length - 1) all[n + 1].focus(); else check(); } });
         inp.addEventListener('focus', () => { cur.lastInput = inp; });
         sv.append(inp);
@@ -4972,6 +5017,11 @@ function kCopy(t) {
   kCopyOld(t, ok);
 }
 function kCopyOld(t, ok) { try { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); ok(); } catch (e) { note('Kopieren hat nicht geklappt.'); } }
+function kHead(lang) {
+  kState.head = lang; const h = kState[lang];
+  $('kWord').textContent = h[0];
+  $('kAlso').textContent = kState.resolved ? (lang === 'sv' ? 'antippen: auf Deutsch' : [h[1], 'antippen: auf Schwedisch'].filter(Boolean).join(' · ')) : h[1];
+}
 function renderPvk() {
   updateGoalLines();
   const has = !!PD, none = has && KITEMS.length === 0;
@@ -4989,9 +5039,9 @@ function renderPvk() {
   kState = { i, rev, segs: kParse(rev ? m.fc[1].replace(/\*\*([^*]+)\*\*/g, '{$1}') : m.fc[0]), tries: 0, resolved: null, logged: false };
   kPlantLine(i); $('kDir').classList.toggle('hidden', !rev);
   const g = kGloss(m.de);
-  if (rev) { $('kWord').textContent = p.p; $('kAlso').textContent = ''; }
-  else if (m.fc[2]) { $('kWord').textContent = m.fc[2]; $('kAlso').textContent = m.fc[3] ? 'hier: ' + m.fc[3] : ''; }
-  else { $('kWord').textContent = g.main; $('kAlso').textContent = [g.paren, g.also.length ? 'auch: ' + g.also.join(', ') : ''].filter(Boolean).join(' · '); }
+  kState.de = m.fc[2] ? [m.fc[2], m.fc[3] ? 'hier: ' + m.fc[3] : ''] : [g.main, [g.paren, g.also.length ? 'auch: ' + g.also.join(', ') : ''].filter(Boolean).join(' · ')];
+  kState.sv = [p.p, ''];
+  kHead(rev ? 'sv' : 'de');
   kSetChars(rev ? ['ä', 'ö', 'ü', 'ß'] : ['å', 'ö', 'ä']);
   const sv = $('kSv'); sv.textContent = '';
   kState.segs.forEach((s, n) => {
@@ -4999,7 +5049,7 @@ function renderPvk() {
     const inp = document.createElement('input'); inp.className = 'kgap'; inp.type = 'text'; inp.dataset.n = n;
     ['autocomplete', 'autocapitalize', 'autocorrect'].forEach(a => inp.setAttribute(a, 'off')); inp.spellcheck = false; inp.setAttribute('enterkeyhint', 'done');
     inp.setAttribute('aria-label', rev ? 'Deutsches Wort' : n === kState.segs.findIndex(x => x.gap) ? 'Verb' : 'Partikel');
-    inp.style.width = (Math.max(3, Math.max.apply(null, s.ans.map(a => a.length))) + 1.4) + 'ch';
+    inp.style.width = (Math.max(3, Math.max.apply(null, s.ans.map(a => a.length))) + 1.4) + 'ch'; inp.dataset.ans = JSON.stringify(s.ans);
     inp.addEventListener('focus', () => { kLastInput = inp; });
     inp.addEventListener('input', () => inp.classList.remove('bad'));
     inp.addEventListener('keydown', e => { if (e.key !== 'Enter') return; e.preventDefault(); const ins = kInputs(), nx = ins.slice(ins.indexOf(inp) + 1).find(x => !x.value.trim()); if (nx && inp.value.trim()) nx.focus(); else kCheck(); });
@@ -5015,6 +5065,7 @@ const kInputs = () => kState ? kState.segs.filter(s => s.gap).map(s => s.el) : [
 function kJudge(v, ans) { const n = norm(v); if (ans.map(norm).includes(n)) return 'exact'; if (ans.map(strip).includes(strip(v))) return 'accent'; return 'wrong'; }
 function kResolve(kind) {
   kState.resolved = kind;
+  kHead(kState.rev ? 'de' : 'sv');
   const gaps = kState.segs.filter(s => s.gap);
   gaps.forEach(s => { const sp = el('span', 'ksol', s.show); s.el.replaceWith(sp); s.el = null; });
   $('kCard').className = 'scard kcard ' + (kind === 'correct' ? 'ok' : 'bad');
@@ -5049,7 +5100,7 @@ function kCheck() {
   const w = gaps.find((s, n) => res[n] === 'wrong'); if (w) { w.el.focus(); w.el.select(); }
   setTimeout(() => { if (kState && !kState.resolved) $('kCard').classList.remove('bad'); }, 900);
 }
-function kReveal() { if (!kState || kState.resolved) return; kLog(false, ''); kResolve('failed'); }
+function kReveal() { if (!kState || kState.resolved) return; const gaps = kState.segs.filter(s => s.gap); if (gaps.every(s => s.el && s.el.value.trim() && kJudge(s.el.value, s.ans) !== 'wrong')) { kCheck(); return; } kLog(false, ''); kResolve('failed'); }
 function kHint() {
   if (!kState || kState.resolved) return;
   const h = kState.segs.filter(s => s.gap).map(s => s.show.charAt(0) + ' ' + Array(s.show.length).join('_ ').trim()).join('   ·   ');
@@ -5061,6 +5112,7 @@ const swipeK = bindSwipe($('kStage'), $('kBadgeRight'), $('kBadgeLeft'), {
   onCommit: kind => { K.rate(kind); markTile('k', 'goPvk'); if (kind === 'known') track('k', 1); renderPvk(); }
 });
 $('kCheckBtn').addEventListener('click', kCheck);
+$('kCard').addEventListener('click', e => { if (!kState || !kState.resolved || swipeK.suppressed()) return; if (e.target.closest && e.target.closest('button,input,a')) return; kHead(kState.head === 'sv' ? 'de' : 'sv'); });
 $('kRevealBtn').addEventListener('click', kReveal);
 $('kHintBtn').addEventListener('click', kHint);
 $('kKnownBtn').addEventListener('click', () => swipeK.commit('known'));
