@@ -242,6 +242,24 @@
   .sinfo:empty { display: none; }
   @keyframes shake { 0%,100% { transform: translateX(0); } 15% { transform: translateX(-10px); } 30% { transform: translateX(9px); } 45% { transform: translateX(-7px); } 60% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
   .shake { animation: shake .45s; }
+  .controls.kbar { position: fixed; left: 12px; right: 12px; z-index: 55; margin: 0; padding: 6px; border-radius: 18px; background: var(--bg); box-shadow: 0 -2px 12px rgba(19,41,61,0.12); }
+  .kcard .pspk { width: 40px; height: 40px; min-height: 40px; }
+  .kcard .pspk svg { width: 18px; height: 18px; }
+  .pspk.loading { animation: kblink .7s ease-in-out infinite alternate; }
+  .pspk.playing { background: var(--accent); color: var(--on-accent); border-color: var(--accent); animation: kpulse 1.1s ease-out infinite; }
+  .pspk.done { color: var(--ok); border-color: var(--ok); background: var(--ok-bg); }
+  @keyframes kblink { from { opacity: .35; } to { opacity: 1; } }
+  @keyframes kpulse { 0% { box-shadow: 0 0 0 0 rgba(31,94,156,.45); } 100% { box-shadow: 0 0 0 10px rgba(31,94,156,0); } }
+  .kenl { margin-top: 4px; font-size: .85rem; }
+  #kEditScreen { z-index: 70; }
+  .kedit { max-width: 520px; margin: 0 auto; padding-bottom: 40px; }
+  .kedit label { display: block; text-align: left; font-weight: 700; font-size: .85rem; margin-top: 14px; }
+  .kedit input, .kedit textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; min-height: 44px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; font-weight: 500; padding: 8px 12px; }
+  .kedit textarea { min-height: 74px; resize: vertical; }
+  .kedit input:disabled { opacity: .7; }
+  .kedit .controls { margin-top: 12px; }
+  #keDelete.armed { background: var(--bad); color: #fff; border-color: var(--bad); }
+  .topbar #kEditBtn { margin-left: auto; } .topbar #kMute { margin-left: 8px; }
   input.tp-ok { font-weight: 800 !important; }
   input.tp-bad { font-weight: 300 !important; }
   body.kbd { padding-bottom: 60vh; }
@@ -284,7 +302,7 @@
   .hidden { display: none !important; }
 
   /* Dialoge */
-  #importScreen, #manageScreen, #editScreen { position: fixed; inset: 0; background: var(--bg); color: var(--ink); display: none; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 16px; padding-top: calc(16px + env(safe-area-inset-top, 0px)); padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+  #importScreen, #manageScreen, #editScreen, #kEditScreen { position: fixed; inset: 0; background: var(--bg); color: var(--ink); display: none; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 16px; padding-top: calc(16px + env(safe-area-inset-top, 0px)); padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
   #importScreen { z-index: 50; align-items: center; justify-content: center; text-align: center; }
   #importScreen .box { max-width: 420px; background: var(--surface); border-radius: 24px; box-shadow: var(--shadow); padding: 26px 22px; }
   #importScreen h2 { margin: 0 0 12px; }
@@ -455,6 +473,20 @@
     <div class="msg" id="importMsg" role="status"></div>
   </div>
 </div>
+<div id="kEditScreen" role="dialog" aria-modal="true" aria-label="Karte bearbeiten"><div class="kedit">
+  <div class="topbar"><button id="kEditClose" aria-label="Schließen">✕</button><span class="ttl" id="kEditTitle">Karte bearbeiten</span></div>
+  <label>Partikelverb (Grundform)<input id="keP" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="z. B. komma på"></label>
+  <label>Überschrift auf Deutsch<input id="keHead" type="text" autocomplete="off" placeholder="z. B. daraufkommen"></label>
+  <label>Hinweis „hier: …“ (optional)<input id="keNote" type="text" autocomplete="off" placeholder="z. B. ertappen"></label>
+  <label>Schwedischer Satz – Lücken in { }<textarea id="keSv" autocapitalize="sentences" spellcheck="false" placeholder="Hur {kommer} du {på} det?"></textarea></label>
+  <p class="gnote">Alles in { } wird zur Lücke. Mehrere richtige Antworten trennst du mit /, z. B. {breder/brer}.</p>
+  <label>Deutsche Übersetzung – Stichwort mit ** **<textarea id="keDe" placeholder="Wie **kommst** du **darauf**?"></textarea></label>
+  <p class="gnote">Die Wörter zwischen ** werden fett und bei Schwedisch → Deutsch zur Lücke.</p>
+  <label>Englische Übersetzung (optional)<textarea id="keEn" placeholder="How did you come up with that?"></textarea></label>
+  <div class="sfeed" id="keMsg" aria-live="polite"></div>
+  <div class="controls"><button class="primary" id="keSave">Speichern</button></div>
+  <div class="controls"><button id="keReset">Original wiederherstellen</button><button class="again" id="keDelete">Löschen</button></div>
+</div></div>
 <div id="goalScreen" role="dialog" aria-modal="true" aria-label="Einstellungen"><button class="gx" id="goalX" aria-label="Einstellungen schließen">✕</button><div class="gbox"><h2>Einstellungen</h2>
   <div class="gsec">VORLESESTIMME</div>
   <p class="gnote">Ohne Schlüssel liest die iPhone-Stimme. Mit deinem Google-Schlüssel (derselbe wie in Affärssvenska) liest eine professionelle KI-Stimme. Jeder Satz wird einmal erzeugt und dann auf dem Gerät gespeichert. Der Schlüssel bleibt nur auf diesem Gerät.</p>
@@ -782,7 +814,7 @@
     <div class="shuffle-row"><button id="xSkipBtn">⏭ Später</button> <button id="xShuffleBtn">🔀 Mischen</button></div>
   </div>
   <div id="viewPvk" class="hidden">
-    <div class="topbar"><button id="kBack" aria-label="Zurück zum Start">‹</button><span class="ttl">Partikelverben-Flashcards</span><button class="editbtn" id="kMute" aria-label="Ton aus" aria-pressed="false">🔊</button></div>
+    <div class="topbar"><button id="kBack" aria-label="Zurück zum Start">‹</button><span class="ttl">Partikelverben-Flashcards</span><button class="editbtn" id="kEditBtn" aria-label="Diese Karte bearbeiten">✎</button><button class="editbtn" id="kMute" aria-label="Ton aus" aria-pressed="false">🔊</button></div>
     <div class="sub">Setz das Partikelverb in der richtigen Form ein. Beim ersten Fehlversuch wackelt die Karte, nach dem zweiten kommt die Lösung. Nach rechts wischen: gewusst, die Pflanze wächst (1, 2, 4, 8, 15, 30, 60, 90 Tage). Nach links wischen: zurück auf Samen, die Karte kommt ans Ende des heutigen Stapels.</div>
     <div id="kEmpty" class="hidden donebox"><h2>Noch keine Karten</h2><p id="kEmptyText"></p></div>
     <div id="kMain">
@@ -797,7 +829,7 @@
           <div class="kplant" id="kPlant"></div><div class="kdir hidden" id="kDir">SCHWEDISCH → DEUTSCH</div>
           <div class="kword" id="kWord"></div><div class="kalso" id="kAlso"></div>
           <div class="ksv" id="kSv"></div>
-          <div class="kde" id="kDe"></div>
+          <div class="kde" id="kDe"></div><div class="sen kenl hidden" id="kEn"></div>
           <div class="sfeed" id="kFeed" aria-live="polite"></div>
           <div class="sinfo" id="kInfo"></div>
         </div>
@@ -807,7 +839,7 @@
       <div class="controls hidden" id="kDoneRow"><button class="again" id="kAgainBtn">↺ Nochmal</button><button class="known" id="kKnownBtn">Gewusst ✓</button></div>
     </div>
     <div id="kDone" class="hidden donebox"><h2>Für heute geschafft 🎉</h2><p id="kDoneText"></p><div class="prow"><button class="primary" id="kMore">10 Karten mehr üben</button></div></div>
-    <div class="shuffle-row"><button id="kUndoBtn">↶ Rückgängig</button> <button id="kSkipBtn">⏭ Später</button> <button id="kShuffleBtn">🔀 Mischen</button></div>
+    <div class="shuffle-row"><button id="kUndoBtn">↶ Rückgängig</button> <button id="kSkipBtn">⏭ Später</button> <button id="kShuffleBtn">🔀 Mischen</button><br><button id="kNewBtn">＋ Neue Karte</button></div>
     </div>
   </div>
   <div id="viewAdj" class="hidden">
@@ -1224,7 +1256,7 @@ document.addEventListener('input', e => {
   let ans = []; try { ans = JSON.parse(inp.dataset.ans); } catch (x) {}
   const v = tnorm(inp.value);
   inp.classList.remove('tp-ok', 'tp-bad');
-  if (typeHint && v) inp.classList.add(ans.some(a => tnorm(a).indexOf(v) === 0) ? 'tp-ok' : 'tp-bad');
+  if (typeHint && v && !inp.dataset.nohint) inp.classList.add(ans.some(a => tnorm(a).indexOf(v) === 0) ? 'tp-ok' : 'tp-bad');
   if (v && ans.some(a => tnorm(a).trim() === v.trim())) {
     const box = inp.closest('.scard') || inp.parentElement; if (!box) return;
     const all = [].slice.call(box.querySelectorAll('input')).filter(x => !x.disabled && x.offsetParent !== null);
@@ -1232,26 +1264,34 @@ document.addEventListener('input', e => {
     if (nx) setTimeout(() => { if (document.activeElement === inp) nx.focus(); }, 60);
   }
 });
-// iPhone-Tastatur: Eingabefeld und Prüfen-Knopf sichtbar halten
+// iPhone-Tastatur: Knöpfe direkt über der Tastatur festhalten, Eingabefeld sichtbar
 (function () {
   const vv = window.visualViewport; if (!vv) return;
-  let t = null;
-  function fit() {
-    const kb = window.innerHeight - vv.height > 120 && document.activeElement && document.activeElement.tagName === 'INPUT';
+  let t = null, bar = null;
+  function release() { if (bar) { bar.classList.remove('kbar'); bar.style.top = ''; bar = null; } }
+  function fit(scroll) {
+    const a = document.activeElement;
+    const kb = window.innerHeight - vv.height > 120 && a && a.tagName === 'INPUT' && !a.closest('#goalScreen, #kEditScreen, #editScreen');
     document.body.classList.toggle('kbd', !!kb);
-    if (!kb) return;
-    const a = document.activeElement, view = a.closest('[id^="view"]'); if (!view) return;
-    const ctrl = [].slice.call(view.querySelectorAll('.controls')).find(c => !c.classList.contains('hidden') && c.offsetParent !== null);
-    const top = vv.offsetTop + 8, bottom = vv.offsetTop + vv.height - 8;
-    const ir = a.getBoundingClientRect(), cr = ctrl ? ctrl.getBoundingClientRect() : ir;
-    let dy = cr.bottom - bottom;
-    if (ir.top - dy < top + 40) dy = ir.top - top - 40;
-    if (Math.abs(dy) > 4) window.scrollBy(0, dy);
+    if (!kb) { release(); return; }
+    const view = a.closest('[id^="view"]'); if (!view) { release(); return; }
+    const ctrl = [].slice.call(view.querySelectorAll('.controls')).find(c => !c.classList.contains('hidden') && (c.offsetParent !== null || c.classList.contains('kbar')));
+    if (ctrl !== bar) { release(); bar = ctrl || null; if (bar) bar.classList.add('kbar'); }
+    let barTop = vv.offsetTop + vv.height;
+    if (bar) { barTop -= bar.offsetHeight + 6; bar.style.top = barTop + 'px'; }
+    if (!scroll) return;
+    const r = a.getBoundingClientRect(), top = vv.offsetTop + 8;
+    let dy = 0;
+    if (r.bottom > barTop - 12) dy = r.bottom - (barTop - 12);
+    if (r.top - dy < top + 40) dy = r.top - top - 40;
+    if (Math.abs(dy) > 4) { window.scrollBy(0, dy); if (bar) requestAnimationFrame(() => { bar.style.top = (vv.offsetTop + vv.height - bar.offsetHeight - 6) + 'px'; }); }
   }
-  const later = () => { clearTimeout(t); t = setTimeout(fit, 120); };
-  vv.addEventListener('resize', later); vv.addEventListener('scroll', () => { if (!document.body.classList.contains('kbd')) later(); });
-  document.addEventListener('focusin', e => { if (e.target && e.target.tagName === 'INPUT') setTimeout(fit, 350); });
-  document.addEventListener('focusout', () => setTimeout(() => { if (!document.activeElement || document.activeElement.tagName !== 'INPUT') document.body.classList.remove('kbd'); }, 200));
+  const later = sc => { clearTimeout(t); t = setTimeout(() => fit(sc), 80); };
+  vv.addEventListener('resize', () => later(true));
+  vv.addEventListener('scroll', () => fit(false));
+  window.addEventListener('scroll', () => { if (bar) fit(false); }, { passive: true });
+  document.addEventListener('focusin', e => { if (e.target && e.target.tagName === 'INPUT') { setTimeout(() => fit(true), 120); setTimeout(() => fit(true), 450); } });
+  document.addEventListener('focusout', () => setTimeout(() => { if (!document.activeElement || document.activeElement.tagName !== 'INPUT') { document.body.classList.remove('kbd'); release(); } }, 200));
 })();
 function renderSoundToggle() { const b = $('soundToggle'); b.textContent = soundOn ? 'An' : 'Aus'; b.setAttribute('aria-pressed', String(soundOn)); const m = $('kMute'); if (m) { m.textContent = soundOn ? '🔊' : '🔇'; m.setAttribute('aria-label', soundOn ? 'Ton ausschalten' : 'Ton einschalten'); m.setAttribute('aria-pressed', String(!soundOn)); } }
 function renderEnToggle() { const b = $('enToggle'); b.textContent = enOn ? 'An' : 'Aus'; b.setAttribute('aria-pressed', String(enOn)); }
@@ -4499,9 +4539,9 @@ function importPart(d) {
 let svVoice = null;
 function pickVoice() { try { const vs = speechSynthesis.getVoices().filter(v => /^sv/i.test(v.lang)); svVoice = vs.find(v => /oskar/i.test(v.name) && /förbättrad|enhanced|premium/i.test(v.name)) || vs.find(v => /oskar/i.test(v.name)) || vs[0] || null; } catch (e) {} }
 if ('speechSynthesis' in window) { pickVoice(); try { speechSynthesis.addEventListener('voiceschanged', pickVoice); } catch (e) {} }
-function speakDevice(t) {
-  if (!('speechSynthesis' in window) || !t) return;
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.replace(/\//g, ' ')); u.lang = 'sv-SE'; if (svVoice) u.voice = svVoice; u.rate = 0.92; speechSynthesis.speak(u); } catch (e) {}
+function speakDevice(t, cb) {
+  if (!('speechSynthesis' in window) || !t) { if (cb) cb.end(); return; }
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.replace(/\//g, ' ')); u.lang = 'sv-SE'; if (svVoice) u.voice = svVoice; u.rate = 0.92; if (cb) { u.onstart = cb.start; u.onend = cb.end; u.onerror = cb.end; } speechSynthesis.speak(u); } catch (e) { if (cb) cb.end(); }
 }
 // Professionelle Stimme (Google Cloud Text-to-Speech, Chirp 3 HD); Audio wird auf dem Gerät gespeichert
 const TTS_KEY = 'sv-ttskey', LS_TTSVOICE = 'schwedisch-app-ttsvoice-v1';
@@ -4526,7 +4566,7 @@ async function ttsFetch(text, voice, key) {
 }
 let ttsSrc = null, ttsSeq = 0;
 function ttsStop() { try { if (ttsSrc) ttsSrc.stop(); } catch (e) {} ttsSrc = null; try { speechSynthesis.cancel(); } catch (e) {} }
-async function ttsPlay(text, voice, key, onErr) {
+async function ttsPlay(text, voice, key, cb) {
   const c = audio(); // im Tipp-Ereignis aufrufen, damit iOS den Ton freigibt
   const seq = ++ttsSeq; ttsStop();
   const k = voice + '|' + text;
@@ -4537,14 +4577,19 @@ async function ttsPlay(text, voice, key, onErr) {
   const ab = await new Promise((res, rej) => { try { const pr = c.decodeAudioData(buf.buffer, res, rej); if (pr && pr.then) pr.then(res, rej); } catch (e) { rej(e); } });
   if (seq !== ttsSeq) return;
   if (c.state === 'suspended') { try { await c.resume(); } catch (e) {} }
-  const src = c.createBufferSource(); src.buffer = ab; src.connect(c.destination); src.start(0); ttsSrc = src;
+  const src = c.createBufferSource(); src.buffer = ab; src.connect(c.destination); if (cb) src.onended = cb.end; src.start(0); ttsSrc = src; if (cb) cb.start();
 }
 let ttsWarned = false;
-function speakSv(t) {
+let spkCur = null;
+function spkState(btn, st) { if (!btn) return; btn.classList.remove('loading', 'playing'); if (st) btn.classList.add(st); }
+function speakSv(t, btn) {
   if (!t) return;
+  if (spkCur && spkCur !== btn) spkState(spkCur, null); spkCur = btn || null;
+  const cb = btn ? { start: () => spkState(btn, 'playing'), end: () => { spkState(btn, null); if (spkCur === btn) spkCur = null; } } : null;
   const text = t.replace(/\//g, ' ').replace(/\s+/g, ' ').trim(), key = ttsKey(), voice = ttsVoice();
-  if (!key || !voice) { speakDevice(text); return; }
-  ttsPlay(text, voice, key).catch(e => { speakDevice(text); if (!ttsWarned) { ttsWarned = true; note('Profi-Stimme gerade nicht erreichbar – die iPhone-Stimme liest vor.'); } });
+  spkState(btn, 'loading');
+  if (!key || !voice) { speakDevice(text, cb); return; }
+  ttsPlay(text, voice, key, cb).catch(e => { speakDevice(text, cb); if (!ttsWarned) { ttsWarned = true; note('Profi-Stimme gerade nicht erreichbar – die iPhone-Stimme liest vor.'); } });
 }
 function ttsRenderSettings() {
   const sel = $('ttsVoice'), cur = ttsVoice();
@@ -4566,7 +4611,7 @@ $('ttsTry').addEventListener('click', () => {
 function spkBtn(t) {
   const b = el('button', 'pspk'); b.setAttribute('aria-label', 'Vorlesen');
   b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path></svg>';
-  b.addEventListener('click', e => { e.stopPropagation(); speakSv(t); }); return b;
+  b.addEventListener('click', e => { e.stopPropagation(); speakSv(t, b); }); return b;
 }
 
 // Hilfsfunktionen
@@ -4968,9 +5013,22 @@ class KLearner extends Learner {
 }
 const K = new KLearner(LS_PVK);
 let KITEMS = [], kState = null, kLastInput = null;
+const LS_PVK_EDITS = 'schwedisch-app-pvk-edits-v1', LS_PVK_CUSTOM = 'schwedisch-app-pvk-custom-v1', LS_PVK_DEL = 'schwedisch-app-pvk-deleted-v1';
+let KEDITS = {}, KCUSTOM = [], KDEL = [];
+try { const d = JSON.parse(localStorage.getItem(LS_PVK_EDITS)); if (d && typeof d === 'object') KEDITS = d; } catch (e) {}
+try { const d = JSON.parse(localStorage.getItem(LS_PVK_CUSTOM)); if (Array.isArray(d)) KCUSTOM = d; } catch (e) {}
+try { const d = JSON.parse(localStorage.getItem(LS_PVK_DEL)); if (Array.isArray(d)) KDEL = d; } catch (e) {}
+function kData(it) {
+  let d;
+  if (it.custom) { const c = KCUSTOM.find(x => x.id === it.id) || {}; d = { p: c.p || '', f: '', gloss: c.head || '', sv: c.sv || '', de: c.de || '', en: c.en || '', head: c.head || '', note: c.note || '', custom: true }; }
+  else { const v = PD.verbs[it.vi], pv = v.pv[it.pi], m = pv.m[it.mi], fc = m.fc; d = { p: pv.p, f: v.f, gloss: m.de, sv: fc[0], de: fc[1], en: fc[4] || '', head: fc[2] || '', note: fc[3] || '' }; }
+  const e = KEDITS[it.key]; if (e && !it.custom) { Object.assign(d, e); d.edited = true; }
+  return d;
+}
 function kSetup() {
   KITEMS = [];
-  if (PD) PD.verbs.forEach((v, vi) => v.pv.forEach((p, pi) => p.m.forEach((m, mi) => { if (Array.isArray(m.fc) && m.fc[0]) KITEMS.push({ vi, pi, mi, key: p.p + '|' + mi }); })));
+  if (PD) PD.verbs.forEach((v, vi) => v.pv.forEach((p, pi) => p.m.forEach((m, mi) => { const key = p.p + '|' + mi; if (Array.isArray(m.fc) && m.fc[0] && KDEL.indexOf(key) < 0) KITEMS.push({ vi, pi, mi, key }); })));
+  if (PD) KCUSTOM.forEach(c => { const key = 'pc:' + c.id; if (KDEL.indexOf(key) < 0) KITEMS.push({ custom: true, id: c.id, key }); });
   K.init(KITEMS, KITEMS.map(x => x.key), true);
   // einmalig: die bisher alphabetische Reihenfolge zufällig mischen
   let mixed = false; try { mixed = localStorage.getItem(LS_PVK_MIX) === '1'; } catch (e) {}
@@ -5011,8 +5069,10 @@ function kSetChars(list) {
   list.forEach(ch => { const b = el('button', null, ch); b.type = 'button'; b.addEventListener('mousedown', e => e.preventDefault());
     b.addEventListener('click', () => { const inp = kLastInput; if (!inp || !inp.isConnected) return; inp.setRangeText(ch, inp.selectionStart, inp.selectionEnd, 'end'); inp.classList.remove('bad'); inp.focus(); }); box.appendChild(b); });
 }
-function kCopy(t) {
-  const ok = () => note('Satz kopiert.');
+const KCOPY_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>';
+const KCHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>';
+function kCopy(t, btn) {
+  const ok = () => { note('Satz kopiert.'); if (btn) { btn.innerHTML = KCHECK_SVG; btn.classList.add('done'); setTimeout(() => { btn.innerHTML = KCOPY_SVG; btn.classList.remove('done'); }, 1600); } };
   try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(ok, () => kCopyOld(t, ok)); return; } } catch (e) {}
   kCopyOld(t, ok);
 }
@@ -5033,14 +5093,15 @@ function renderPvk() {
   const done = K.queue.length === 0;
   $('kStudy').classList.toggle('hidden', done); $('kDone').classList.toggle('hidden', !done);
   if (done) { $('kDoneText').textContent = K.doneText().replace('Gemeistert:', 'Bäume (gemeistert):'); $('kCounter').textContent = 'Heute ist nichts mehr offen'; return; }
-  const i = K.queue[0], it = KITEMS[i], v = PD.verbs[it.vi], p = v.pv[it.pi], m = p.m[it.mi];
-  $('kCounter').textContent = 'Heute noch ' + K.queue.length + (K.stateOf(i) === 'again' ? ' · Nochmal' : '');
-  const rev = kRevOn(K.stageOf(i)) && K.stateOf(i) !== 'again';
-  kState = { i, rev, segs: kParse(rev ? m.fc[1].replace(/\*\*([^*]+)\*\*/g, '{$1}') : m.fc[0]), tries: 0, resolved: null, logged: false };
+  const i = K.queue[0], it = KITEMS[i], d = kData(it);
+  $('kCounter').textContent = ['Heute noch ' + K.queue.length, K.stateOf(i) === 'again' ? 'Nochmal' : '', d.custom ? 'eigene Karte' : d.edited ? '✎ bearbeitet' : ''].filter(Boolean).join(' · ');
+  const rev = kRevOn(K.stageOf(i)) && K.stateOf(i) !== 'again' && /\*\*[^*]+\*\*/.test(d.de);
+  kState = { i, d, rev, segs: kParse(rev ? d.de.replace(/\*\*([^*]+)\*\*/g, '{$1}') : d.sv), tries: 0, resolved: null, logged: false };
   kPlantLine(i); $('kDir').classList.toggle('hidden', !rev);
-  const g = kGloss(m.de);
-  kState.de = m.fc[2] ? [m.fc[2], m.fc[3] ? 'hier: ' + m.fc[3] : ''] : [g.main, [g.paren, g.also.length ? 'auch: ' + g.also.join(', ') : ''].filter(Boolean).join(' · ')];
-  kState.sv = [p.p, ''];
+  const g = kGloss(d.gloss);
+  kState.de = d.head ? [d.head, d.note ? 'hier: ' + d.note : ''] : [g.main, [g.paren, g.also.length ? 'auch: ' + g.also.join(', ') : ''].filter(Boolean).join(' · ')];
+  kState.sv = [d.p, ''];
+  const noHint = K.stageOf(i) >= 4;
   kHead(rev ? 'sv' : 'de');
   kSetChars(rev ? ['ä', 'ö', 'ü', 'ß'] : ['å', 'ö', 'ä']);
   const sv = $('kSv'); sv.textContent = '';
@@ -5049,13 +5110,14 @@ function renderPvk() {
     const inp = document.createElement('input'); inp.className = 'kgap'; inp.type = 'text'; inp.dataset.n = n;
     ['autocomplete', 'autocapitalize', 'autocorrect'].forEach(a => inp.setAttribute(a, 'off')); inp.spellcheck = false; inp.setAttribute('enterkeyhint', 'done');
     inp.setAttribute('aria-label', rev ? 'Deutsches Wort' : n === kState.segs.findIndex(x => x.gap) ? 'Verb' : 'Partikel');
-    inp.style.width = (Math.max(3, Math.max.apply(null, s.ans.map(a => a.length))) + 1.4) + 'ch'; inp.dataset.ans = JSON.stringify(s.ans);
+    inp.style.width = (Math.max(3, Math.max.apply(null, s.ans.map(a => a.length))) + 1.4) + 'ch'; inp.dataset.ans = JSON.stringify(s.ans); if (noHint) inp.dataset.nohint = '1';
     inp.addEventListener('focus', () => { kLastInput = inp; });
-    inp.addEventListener('input', () => inp.classList.remove('bad'));
+    inp.addEventListener('input', () => { inp.classList.remove('bad'); if (kState && !kState.resolved && kState.segs.filter(x => x.gap).every(x => x.el && kJudge(x.el.value, x.ans) === 'exact')) setTimeout(() => { if (kState && !kState.resolved && kState.segs.filter(x => x.gap).every(x => x.el && kJudge(x.el.value, x.ans) === 'exact')) kCheck(); }, 250); });
     inp.addEventListener('keydown', e => { if (e.key !== 'Enter') return; e.preventDefault(); const ins = kInputs(), nx = ins.slice(ins.indexOf(inp) + 1).find(x => !x.value.trim()); if (nx && inp.value.trim()) nx.focus(); else kCheck(); });
     s.el = inp; sv.appendChild(inp);
   });
-  const de = $('kDe'); de.textContent = ''; kBold(de, rev ? m.fc[0].replace(/\{([^}]+)\}/g, (x, a) => '**' + a.split('/')[0] + '**') : m.fc[1]);
+  const de = $('kDe'); de.textContent = ''; kBold(de, rev ? d.sv.replace(/\{([^}]+)\}/g, (x, a) => '**' + a.split('/')[0] + '**') : d.de);
+  setEn('kEn', d.en);
   $('kCard').className = 'scard kcard'; kFeed(''); $('kInfo').textContent = '';
   $('kOpenRow').classList.remove('hidden'); $('kDoneRow').classList.add('hidden'); $('kChars').classList.remove('hidden');
   $('kAgainBtn').classList.remove('rec'); $('kKnownBtn').classList.remove('rec');
@@ -5069,17 +5131,20 @@ function kResolve(kind) {
   const gaps = kState.segs.filter(s => s.gap);
   gaps.forEach(s => { const sp = el('span', 'ksol', s.show); s.el.replaceWith(sp); s.el = null; });
   $('kCard').className = 'scard kcard ' + (kind === 'correct' ? 'ok' : 'bad');
-  const it = KITEMS[kState.i], v = PD.verbs[it.vi], p = v.pv[it.pi], m = p.m[it.mi];
+  const d = kState.d;
   if (kind === 'correct') kFeed('Richtig ✓' + (kState.tries ? ' Im 2. Versuch – zählt als gewusst.' : '') + (kState.accent ? (kState.rev ? ' Achte auf ä, ö, ü und ß.' : ' Achte auf å, ä und ö.') : '') + ' Nach rechts wischen.', 'ok');
   else kFeed('Die Lösung steht im Satz. Nach links wischen: die Karte fängt wieder als Samen an und kommt ans Ende des heutigen Stapels.', 'bad');
   const info = $('kInfo'); info.textContent = '';
-  const full = m.fc[0].replace(/\{([^}]+)\}/g, (x, a) => a.split('/')[0]), deFull = m.fc[1].replace(/\*\*/g, '');
-  const cp = el('button', 'kcopy', '📋'); cp.setAttribute('aria-label', 'Satz kopieren'); cp.addEventListener('click', e => { e.stopPropagation(); kCopy(full + '\n' + deFull); });
-  const r1 = el('div', 'krow'); r1.append(el('span', null, full), spkBtn(full), cp); info.appendChild(r1);
-  const r2 = el('div', 'kforms'); r2.append(el('b', null, p.p), ' · ' + String(v.f || '').replace(/\s*\([^)]*\)/g, '').replace(/\s*,\s*$/, '')); info.appendChild(r2);
+  const full = d.sv.replace(/\{([^}]+)\}/g, (x, a) => a.split('/')[0]), deFull = d.de.replace(/\*\*/g, '');
+  const cp = el('button', 'pspk kcopy'); cp.setAttribute('aria-label', 'Satz kopieren'); cp.innerHTML = KCOPY_SVG;
+  cp.addEventListener('click', e => { e.stopPropagation(); kCopy(full + '\n' + deFull + (d.en ? '\n' + d.en : ''), cp); });
+  const sp = spkBtn(full);
+  const r1 = el('div', 'krow'); r1.append(el('span', null, full), sp, cp); info.appendChild(r1);
+  const forms = String(d.f || '').replace(/\s*\([^)]*\)/g, '').replace(/\s*,\s*$/, '');
+  const r2 = el('div', 'kforms'); r2.append(el('b', null, d.p), forms ? ' · ' + forms : ''); info.appendChild(r2);
   $('kOpenRow').classList.add('hidden'); $('kChars').classList.add('hidden'); $('kDoneRow').classList.remove('hidden');
   $('kAgainBtn').classList.toggle('rec', kind === 'failed'); $('kKnownBtn').classList.toggle('rec', kind === 'correct');
-  if (soundOn) speakSv(full);
+  if (soundOn) speakSv(full, sp);
   if (DESKTOP) setTimeout(() => { const b = kind === 'correct' ? $('kKnownBtn') : $('kAgainBtn'); try { b.focus({ preventScroll: true }); } catch (e) {} }, 40);
 }
 function kLog(ok, pick) {
@@ -5134,6 +5199,53 @@ function pvkHome() {
   $('homeKSub').textContent = 'Heute ' + v.k + ' von ' + v.gk + (v.k >= v.gk ? ' ✓' : '') + ' · ' + K.queue.length + ' offen';
   const q = v.gk > 0 ? Math.min(1, v.k / v.gk) : 0, b = $('homeKBar'); b.style.width = (q * 100) + '%'; b.classList.toggle('full', q >= 1);
 }
+
+// Karten bearbeiten, anlegen, löschen
+let keCtx = null;
+function keMsg(t, cls) { const m = $('keMsg'); m.textContent = t; m.className = 'sfeed' + (cls ? ' ' + cls : ''); }
+function kOpenEdit(mode) {
+  let d = { p: '', head: '', note: '', sv: '', de: '', en: '' }, it = null;
+  if (mode === 'edit') { if (!PD || !K.queue.length) return; it = KITEMS[K.queue[0]]; d = kData(it); }
+  keCtx = { mode, it };
+  $('kEditTitle').textContent = mode === 'new' ? 'Neue Karte' : 'Karte bearbeiten';
+  $('keP').value = d.p; $('keHead').value = d.head || (it && !it.custom ? kGloss(d.gloss).main : ''); $('keNote').value = d.note || '';
+  $('keSv').value = d.sv; $('keDe').value = d.de; $('keEn').value = d.en || '';
+  $('keP').disabled = !!(it && !it.custom);
+  $('keReset').classList.toggle('hidden', !(it && !it.custom && KEDITS[it.key]));
+  $('keDelete').classList.toggle('hidden', mode !== 'edit'); $('keDelete').classList.remove('armed'); $('keDelete').textContent = 'Löschen';
+  keMsg('');
+  $('kEditScreen').style.display = 'block'; $('kEditScreen').scrollTop = 0; document.body.classList.add('modal');
+}
+function kCloseEdit() { $('kEditScreen').style.display = 'none'; document.body.classList.remove('modal'); keCtx = null; }
+function kSaveAll() { saveJSON(LS_PVK_EDITS, KEDITS); saveJSON(LS_PVK_CUSTOM, KCUSTOM); saveJSON(LS_PVK_DEL, KDEL); }
+$('kEditBtn').addEventListener('click', () => kOpenEdit('edit'));
+$('kNewBtn').addEventListener('click', () => kOpenEdit('new'));
+$('kEditClose').addEventListener('click', kCloseEdit);
+$('keSave').addEventListener('click', () => {
+  if (!keCtx) return;
+  const v = { p: $('keP').value.trim(), head: $('keHead').value.trim(), note: $('keNote').value.trim(), sv: $('keSv').value.trim(), de: $('keDe').value.trim(), en: $('keEn').value.trim() };
+  if (!v.p) { keMsg('Bitte das Partikelverb eintragen.', 'bad'); return; }
+  if (!/\{[^}]+\}/.test(v.sv)) { keMsg('Im schwedischen Satz fehlt eine Lücke in { }.', 'bad'); return; }
+  if (!v.de) { keMsg('Bitte die deutsche Übersetzung eintragen.', 'bad'); return; }
+  if (!v.head) v.head = (v.de.match(/\*\*([^*]+)\*\*/g) || []).map(x => x.replace(/\*\*/g, '')).join(' … ') || v.p;
+  const { mode, it } = keCtx;
+  if (mode === 'new') {
+    const id = newId(); KCUSTOM.push(Object.assign({ id }, v)); kSaveAll(); kSetup();
+    const idx = KITEMS.findIndex(x => x.key === 'pc:' + id);
+    if (idx >= 0) { K.queue = [idx].concat(K.queue.filter(x => x !== idx)); K.saveRound(); }
+    note('Neue Karte angelegt.');
+  } else if (it.custom) { const c = KCUSTOM.find(x => x.id === it.id); if (c) Object.assign(c, v); kSaveAll(); note('Gespeichert.'); }
+  else { delete v.p; KEDITS[it.key] = v; kSaveAll(); note('Gespeichert.'); }
+  kCloseEdit(); renderPvk();
+});
+$('keReset').addEventListener('click', () => { if (!keCtx || !keCtx.it) return; delete KEDITS[keCtx.it.key]; kSaveAll(); kCloseEdit(); renderPvk(); note('Original wiederhergestellt.'); });
+$('keDelete').addEventListener('click', () => {
+  const b = $('keDelete'); if (!keCtx || !keCtx.it) return;
+  if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = 'Wirklich löschen?'; setTimeout(() => { b.classList.remove('armed'); b.textContent = 'Löschen'; }, 4000); return; }
+  const it = keCtx.it;
+  if (it.custom) KCUSTOM = KCUSTOM.filter(x => x.id !== it.id); else { if (KDEL.indexOf(it.key) < 0) KDEL.push(it.key); delete KEDITS[it.key]; }
+  kSaveAll(); kCloseEdit(); kSetup(); renderPvk(); note('Karte gelöscht.');
+});
 window.kReady = true; if (PD) kSetup();
 
 function showView(v) {
@@ -5151,7 +5263,7 @@ $('backV').addEventListener('click', () => showView('home'));
 $('goWork').addEventListener('click', () => showView('work'));
 $('backW').addEventListener('click', () => showView('home'));
 document.addEventListener('keydown', e => {
-  if (importEl.style.display === 'flex' || $('dataScreen').style.display === 'flex' || $('editScreen').style.display === 'block' || $('manageScreen').style.display === 'block' || $('goalScreen').style.display === 'flex' || $('praiseScreen').style.display === 'flex') return;
+  if (importEl.style.display === 'flex' || $('dataScreen').style.display === 'flex' || $('editScreen').style.display === 'block' || $('kEditScreen').style.display === 'block' || $('manageScreen').style.display === 'block' || $('goalScreen').style.display === 'flex' || $('praiseScreen').style.display === 'flex') return;
   const typing = e.target && e.target.tagName === 'INPUT', v = activeView();
   if (v === 'flash') {
     if (e.key === 'ArrowRight') swipeF.commit('known'); else if (e.key === 'ArrowLeft') swipeF.commit('again'); else if (e.key === ' ') { e.preventDefault(); flipCard(); } else if (e.key.toLowerCase() === 'z') { if (F.undo()) { track('f', -1); renderFlash(); } }
@@ -5284,7 +5396,7 @@ function startListener() {
     renderSyncStatus();
   }, e => { syncErr = 'Verbindung zur Cloud gestört (' + (e && e.code || 'Fehler') + ')'; renderSyncStatus(); });
 }
-function dialogOpen() { return ['editScreen', 'manageScreen'].some(id => $(id).style.display === 'block') || ['goalScreen', 'dataScreen', 'praiseScreen'].some(id => $(id).style.display === 'flex'); }
+function dialogOpen() { return ['editScreen', 'manageScreen', 'kEditScreen'].some(id => $(id).style.display === 'block') || ['goalScreen', 'dataScreen', 'praiseScreen'].some(id => $(id).style.display === 'flex'); }
 function onRemoteChange() {
   if (activeView() === 'home' && !dialogOpen()) { location.reload(); return; }
   syncRemote = true; $('syncBanner').classList.remove('hidden');
