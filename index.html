@@ -296,6 +296,8 @@
   .kcard .krow { display: flex; align-items: center; gap: 8px; font-weight: 600; }
   .kcard .kforms { margin-top: 6px; }
   .gqnote.grenz { border-color: var(--yellow); }
+  .gqhint { font-size: .9rem; color: var(--muted); } .gqhint b { color: var(--ink); }
+  .sfeed.near { color: #8A5A00; } :root[data-mode="moon"] .sfeed.near { color: var(--yellow); }
   .gqnote.grenz .gqnoteh { color: #8A5A00; } :root[data-mode="moon"] .gqnote.grenz .gqnoteh { color: var(--yellow); }
   .chars { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
   .chars button { min-width: 50px; font-size: 1rem; padding: 6px 14px; }
@@ -503,6 +505,7 @@
   <div class="grow"><span>Satzbau: inte &amp; Co.</span><span class="step"><button id="gBm" aria-label="weniger">−</button><b id="gBv">10</b><button id="gBp" aria-label="mehr">+</button></span></div>
   <div class="grow"><span>Adjektiv oder Adverb</span><span class="step"><button id="gJm" aria-label="weniger">−</button><b id="gJv">10</b><button id="gJp" aria-label="mehr">+</button></span></div>
   <div class="grow"><span>hans oder sin</span><span class="step"><button id="gOm" aria-label="weniger">−</button><b id="gOv">10</b><button id="gOp" aria-label="mehr">+</button></span></div>
+  <div class="grow"><span>Hit och dit</span><span class="step"><button id="gHm" aria-label="weniger">−</button><b id="gHv">10</b><button id="gHp" aria-label="mehr">+</button></span></div>
   <div class="grow"><span>Partikelverben</span><span class="step"><button id="gPm" aria-label="weniger">−</button><b id="gPv">10</b><button id="gPp" aria-label="mehr">+</button></span></div>
   <div class="grow"><span>Partikelverben-Flashcards</span><span class="step"><button id="gKm" aria-label="weniger">−</button><b id="gKv">10</b><button id="gKp" aria-label="mehr">+</button></span></div>
   <p class="gnote">Ein Tag zählt für deinen Streak, sobald du mindestens eines der Ziele erreichst. Jede Bewertung (gewusst oder nochmal) zählt als eine geübte Karte – nur bei den Partikelverben-Flashcards zählen gewusste Karten.</p>
@@ -572,6 +575,7 @@
       <button class="bigbtn" id="goSatz"><span class="tilehead"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="5" height="6" rx="1.5"></rect><rect x="10" y="9" width="4" height="6" rx="1.5"></rect><rect x="16" y="9" width="5" height="6" rx="1.5"></rect><path d="M12 4v3M12 17v3"></path></svg></span><span class="kick">GRAMMATIK</span></span><span class="bt">Satzbau: inte &amp; Co.</span><span class="bs" id="homeBSub"></span><span class="tbar"><span id="homeBBar"></span></span></button>
       <button class="bigbtn" id="goAdj"><span class="tilehead"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h6M7 18V6l-3 3"></path><path d="M14 12h6M17 9v6"></path></svg></span><span class="kick">GRAMMATIK</span></span><span class="bt">Adjektiv oder Adverb</span><span class="bs" id="homeJSub"></span><span class="tbar"><span id="homeJBar"></span></span></button>
       <button class="bigbtn" id="goPoss"><span class="tilehead"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><path d="M3 20c0-3 2.2-5 5-5s5 2 5 5"></path><path d="M15 9h6M18 6l3 3-3 3"></path></svg></span><span class="kick">GRAMMATIK</span></span><span class="bt">hans oder sin</span><span class="bs" id="homeOSub"></span><span class="tbar"><span id="homeOBar"></span></span></button>
+      <button class="bigbtn" id="goHod"><span class="tilehead"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"></circle><path d="M12 3v5M12 16v5M3 12h5M16 12h5"></path><path d="M10 5l2-2 2 2M10 19l2 2 2-2M5 10l-2 2 2 2M19 10l2 2-2 2"></path></svg></span><span class="kick">GRAMMATIK</span></span><span class="bt">Hit och dit</span><span class="bs" id="homeHSub"></span><span class="tbar"><span id="homeHBar"></span></span></button>
       <button class="bigbtn" id="goPart"><span class="tilehead"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path></svg></span><span class="kick">VERBEN</span></span><span class="bt">Partikelverben</span><span class="bs" id="homePSub"></span><span class="tbar"><span id="homePBar"></span></span></button>
       <button class="bigbtn" id="goPvk"><span class="tilehead"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"></path><path d="M12 13c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"></path><path d="M12 11c0-3 2.5-5 6-5 0 3-2.5 5-6 5z"></path><path d="M6 21h12"></path></svg></span><span class="kick">VERBEN</span></span><span class="bt">Partikelverben-Flashcards</span><span class="bs" id="homeKSub"></span><span class="tbar"><span id="homeKBar"></span></span></button>
     </div>
@@ -750,7 +754,8 @@
   <div id="viewQuiz" class="hidden">
     <div class="topbar"><button id="backQ" aria-label="Zurück zum Start">‹</button><span class="ttl">Präpositions-Quiz</span><button class="editbtn" id="editQ" aria-label="Merkhilfe bearbeiten">✎</button></div>
     <div class="sub">Welche Präposition gehört in die Lücke? Jede Runde hat zehn Sätze aus deinen Karten.</div>
-    <div class="chaprow"><select class="vfilter" id="qPair" aria-label="Präpositionspaar wählen"></select><button id="qPairsBtn">Varianten</button></div>
+    <div class="btabs" role="tablist"><button id="qL1">1 · Auswahl</button><button id="qL2">2 · Tippen</button><button id="qL3">3 · Gemischt</button></div>
+    <div class="chaprow" id="qPairRow"><select class="vfilter" id="qPair" aria-label="Präpositionspaar wählen"></select><button id="qPairsBtn">Varianten</button></div>
     <details class="qnote" id="qNoteBox"><summary>Merkhilfe</summary><div id="qNote"></div></details>
     <div class="progress-bar"><div class="progress-fill" id="qProgress"></div></div>
     <div class="counter" id="qCounter"></div>
@@ -765,6 +770,8 @@
         <div class="sinfo" id="qInfo"></div>
       </div>
       <div class="controls qchoices" id="qChoices"></div>
+      <div class="chars hidden" id="qChars"><button type="button" data-ch="å">å</button><button type="button" data-ch="ö">ö</button><button type="button" data-ch="ä">ä</button></div>
+      <div class="controls hidden" id="qTypeRow"><button id="qReveal">Lösung</button><button class="primary" id="qCheck">Prüfen</button></div>
       <div class="controls hidden" id="qNextRow"><button class="primary" id="qNext">Weiter</button></div>
     </div>
     <div class="shuffle-row"><button id="newQ">＋ Neuer Quiz-Satz</button></div>
@@ -885,6 +892,28 @@
       <div class="controls hidden" id="oNextRow"><button class="primary" id="oNext">Weiter</button></div>
     </div>
     <div id="oDoneBox" class="hidden donebox"><h2 id="oDoneTitle"></h2><p>Sätze, die du falsch hattest, kommen in der nächsten Runde bevorzugt wieder.</p><div class="prow"><button class="primary" id="oAgain">Neue Runde</button></div></div>
+  </div>
+  <div id="viewHod" class="hidden">
+    <div class="topbar"><button id="hBack" aria-label="Zurück zum Start">‹</button><span class="ttl">Hit och dit</span></div>
+    <div class="sub">Ort, Ziel oder Richtung? Setze die richtige Form ein: inne oder in, hemma oder hem, uppifrån, bakåt, innanför …</div>
+    <select class="vfilter" id="hLevel" aria-label="Niveau wählen"><option value="A1">Niveau: A1</option><option value="A2">Niveau: A2</option><option value="B1">Niveau: B1</option><option value="B2">Niveau: B2</option><option value="C1">Niveau: C1</option><option value="C2">Niveau: C2</option></select>
+    <div class="btabs" role="tablist"><button id="hTab1">Stufe 1 · Auswählen</button><button id="hTab2">Stufe 2 · Eintippen</button></div>
+    <div class="counter" id="hLvNote"></div>
+    <div class="progress-bar"><div class="progress-fill" id="hProgress"></div></div>
+    <div class="counter" id="hCounter"></div>
+    <div class="goalline" id="hGoal"></div><div class="gprog"><div class="gfill" id="hGFill"></div></div>
+    <div id="hPlay">
+      <div class="scard qcard" id="hCard">
+        <div class="slabel">DEUTSCH</div><div class="sde" id="hDe"></div><div class="sen" id="hEn"></div>
+        <div class="slabel sv">SCHWEDISCH</div><div class="ssv" id="hSv"></div>
+        <div class="sfeed" id="hFeed" aria-live="polite"></div><div class="sinfo" id="hInfo"></div>
+      </div>
+      <div class="gqopts" id="hOpts"></div>
+      <div class="chars hidden" id="hChars"><button type="button" data-ch="å">å</button><button type="button" data-ch="ö">ö</button><button type="button" data-ch="ä">ä</button></div>
+      <div class="controls hidden" id="hTypeRow"><button class="primary" id="hCheck">Prüfen</button></div>
+      <div class="controls hidden" id="hNextRow"><button class="primary" id="hNext">Weiter</button></div>
+    </div>
+    <div id="hDoneBox" class="hidden donebox"><h2 id="hDoneTitle"></h2><p>Sätze, die du falsch hattest, kommen in der nächsten Runde bevorzugt wieder.</p><div class="prow"><button class="primary" id="hAgain">Neue Runde</button></div></div>
   </div>
   <div id="viewPart" class="hidden">
     <div class="topbar"><button id="backP" aria-label="Zurück zum Start">‹</button><span class="ttl">Partikelverben</span></div>
@@ -1134,21 +1163,21 @@ const W = new Learner(LS_WORK);    // Starke Verben üben
 let cards = [], tasks = [];
 
 // ---------- Tagesziele und Streak ----------
-let streak = { goalF: 20, goalS: 10, goalV: 15, goalW: 10, goalB: 10, goalP: 10, goalX: 10, goalJ: 10, goalO: 10, goalK: 10, daily: {}, praised: {} };
+let streak = { goalF: 20, goalS: 10, goalV: 15, goalW: 10, goalB: 10, goalP: 10, goalX: 10, goalJ: 10, goalO: 10, goalK: 10, goalH: 10, daily: {}, praised: {} };
 const MILESTONES = { 3: 'Drei Tage am Stück – der Anfang einer Gewohnheit.', 7: 'Eine ganze Woche in Folge!', 14: 'Zwei Wochen am Stück, das ist richtig stark.', 30: 'Dreißig Tage in Folge – das ist echte Ausdauer.', 50: 'Fünfzig Tage! Das Wissen sitzt.', 100: 'Hundert Tage in Folge. Respekt!', 365: 'Ein ganzes Jahr, du bist eine Legende.' };
 const PRAISE = [['Bra jobbat!', 'Gut gemacht!'], ['Snyggt!', 'Stark!'], ['Grymt!', 'Richtig gut!'], ['Fantastiskt!', 'Fantastisch!'], ['Det sitter!', 'Das sitzt!'], ['Stark insats!', 'Starke Leistung!']];
 function loadStreak() {
   let d = null; try { d = JSON.parse(localStorage.getItem(LS_STREAK)); } catch (e) {}
   if (d && typeof d === 'object') {
-    streak = { goalF: Math.min(200, Math.max(5, Number(d.goalF) || 20)), goalS: Math.min(200, Math.max(5, Number(d.goalS) || 10)), goalV: Math.min(200, Math.max(5, Number(d.goalV) || 15)), goalW: Math.min(200, Math.max(5, Number(d.goalW) || 10)), goalB: Math.min(200, Math.max(5, Number(d.goalB) || 10)), goalP: Math.min(200, Math.max(5, Number(d.goalP) || 10)), goalX: Math.min(200, Math.max(5, Number(d.goalX) || 10)), goalJ: Math.min(200, Math.max(5, Number(d.goalJ) || 10)), goalO: Math.min(200, Math.max(5, Number(d.goalO) || 10)), goalK: Math.min(200, Math.max(5, Number(d.goalK) || 10)), daily: d.daily && typeof d.daily === 'object' ? d.daily : {}, praised: d.praised && typeof d.praised === 'object' ? d.praised : {} };
+    streak = { goalF: Math.min(200, Math.max(5, Number(d.goalF) || 20)), goalS: Math.min(200, Math.max(5, Number(d.goalS) || 10)), goalV: Math.min(200, Math.max(5, Number(d.goalV) || 15)), goalW: Math.min(200, Math.max(5, Number(d.goalW) || 10)), goalB: Math.min(200, Math.max(5, Number(d.goalB) || 10)), goalP: Math.min(200, Math.max(5, Number(d.goalP) || 10)), goalX: Math.min(200, Math.max(5, Number(d.goalX) || 10)), goalJ: Math.min(200, Math.max(5, Number(d.goalJ) || 10)), goalO: Math.min(200, Math.max(5, Number(d.goalO) || 10)), goalK: Math.min(200, Math.max(5, Number(d.goalK) || 10)), goalH: Math.min(200, Math.max(5, Number(d.goalH) || 10)), daily: d.daily && typeof d.daily === 'object' ? d.daily : {}, praised: d.praised && typeof d.praised === 'object' ? d.praised : {} };
   }
   const cut = addDays(-400); Object.keys(streak.daily).forEach(k => { if (k < cut) delete streak.daily[k]; });
   const cutP = addDays(-10); Object.keys(streak.praised).forEach(k => { if (k < cutP) delete streak.praised[k]; });
 }
 function saveStreak() { try { localStorage.setItem(LS_STREAK, JSON.stringify(streak)); } catch (e) {} }
 function peekDay(d) { return streak.daily[d] || null; }
-function dayEntry(d) { if (!streak.daily[d]) streak.daily[d] = { f: 0, s: 0, v: 0, gf: streak.goalF, gs: streak.goalS, gv: streak.goalV }; const e = streak.daily[d]; if (typeof e.v !== 'number') e.v = 0; if (typeof e.gv !== 'number') e.gv = streak.goalV; if (typeof e.w !== 'number') e.w = 0; if (typeof e.gw !== 'number') e.gw = streak.goalW; if (typeof e.b !== 'number') e.b = 0; if (typeof e.gb !== 'number') e.gb = streak.goalB; if (typeof e.p !== 'number') e.p = 0; if (typeof e.gp !== 'number') e.gp = streak.goalP; if (typeof e.x !== 'number') e.x = 0; if (typeof e.gx !== 'number') e.gx = streak.goalX; ['j', 'o', 'k'].forEach(q => { if (typeof e[q] !== 'number') e[q] = 0; if (typeof e['g' + q] !== 'number') e['g' + q] = streak['goal' + q.toUpperCase()]; }); return e; }
-function qualifies(e) { return !!e && ((e.gf > 0 && e.f >= e.gf) || (e.gs > 0 && e.s >= e.gs) || (e.gv > 0 && (e.v || 0) >= e.gv) || (e.gw > 0 && (e.w || 0) >= e.gw) || (e.gb > 0 && (e.b || 0) >= e.gb) || (e.gp > 0 && (e.p || 0) >= e.gp) || (e.gx > 0 && (e.x || 0) >= e.gx) || (e.gj > 0 && (e.j || 0) >= e.gj) || (e.go > 0 && (e.o || 0) >= e.go) || (e.gk > 0 && (e.k || 0) >= e.gk)); }
+function dayEntry(d) { if (!streak.daily[d]) streak.daily[d] = { f: 0, s: 0, v: 0, gf: streak.goalF, gs: streak.goalS, gv: streak.goalV }; const e = streak.daily[d]; if (typeof e.v !== 'number') e.v = 0; if (typeof e.gv !== 'number') e.gv = streak.goalV; if (typeof e.w !== 'number') e.w = 0; if (typeof e.gw !== 'number') e.gw = streak.goalW; if (typeof e.b !== 'number') e.b = 0; if (typeof e.gb !== 'number') e.gb = streak.goalB; if (typeof e.p !== 'number') e.p = 0; if (typeof e.gp !== 'number') e.gp = streak.goalP; if (typeof e.x !== 'number') e.x = 0; if (typeof e.gx !== 'number') e.gx = streak.goalX; ['j', 'o', 'k', 'h'].forEach(q => { if (typeof e[q] !== 'number') e[q] = 0; if (typeof e['g' + q] !== 'number') e['g' + q] = streak['goal' + q.toUpperCase()]; }); return e; }
+function qualifies(e) { return !!e && ((e.gf > 0 && e.f >= e.gf) || (e.gs > 0 && e.s >= e.gs) || (e.gv > 0 && (e.v || 0) >= e.gv) || (e.gw > 0 && (e.w || 0) >= e.gw) || (e.gb > 0 && (e.b || 0) >= e.gb) || (e.gp > 0 && (e.p || 0) >= e.gp) || (e.gx > 0 && (e.x || 0) >= e.gx) || (e.gj > 0 && (e.j || 0) >= e.gj) || (e.go > 0 && (e.o || 0) >= e.go) || (e.gk > 0 && (e.k || 0) >= e.gk) || (e.gh > 0 && (e.h || 0) >= e.gh)); }
 function streakInfo() {
   const t = today(); let cur = 0, d = t;
   if (!qualifies(peekDay(t))) d = addDaysFrom(t, -1);
@@ -1158,7 +1187,7 @@ function streakInfo() {
   days.forEach(k => { run = prev && addDaysFrom(prev, 1) === k ? run + 1 : 1; if (run > best) best = run; prev = k; });
   return { cur, best, todayDone: qualifies(peekDay(t)) };
 }
-function dayView() { const e = peekDay(today()); return { f: e ? e.f : 0, s: e ? e.s : 0, v: e ? (e.v || 0) : 0, gf: e ? e.gf : streak.goalF, gs: e ? e.gs : streak.goalS, gv: e && typeof e.gv === 'number' ? e.gv : streak.goalV, w: e ? (e.w || 0) : 0, gw: e && typeof e.gw === 'number' ? e.gw : streak.goalW, b: e ? (e.b || 0) : 0, gb: e && typeof e.gb === 'number' ? e.gb : streak.goalB, p: e ? (e.p || 0) : 0, gp: e && typeof e.gp === 'number' ? e.gp : streak.goalP, x: e ? (e.x || 0) : 0, gx: e && typeof e.gx === 'number' ? e.gx : streak.goalX, j: e ? (e.j || 0) : 0, gj: e && typeof e.gj === 'number' ? e.gj : streak.goalJ, o: e ? (e.o || 0) : 0, go: e && typeof e.go === 'number' ? e.go : streak.goalO, k: e ? (e.k || 0) : 0, gk: e && typeof e.gk === 'number' ? e.gk : streak.goalK }; }
+function dayView() { const e = peekDay(today()); return { f: e ? e.f : 0, s: e ? e.s : 0, v: e ? (e.v || 0) : 0, gf: e ? e.gf : streak.goalF, gs: e ? e.gs : streak.goalS, gv: e && typeof e.gv === 'number' ? e.gv : streak.goalV, w: e ? (e.w || 0) : 0, gw: e && typeof e.gw === 'number' ? e.gw : streak.goalW, b: e ? (e.b || 0) : 0, gb: e && typeof e.gb === 'number' ? e.gb : streak.goalB, p: e ? (e.p || 0) : 0, gp: e && typeof e.gp === 'number' ? e.gp : streak.goalP, x: e ? (e.x || 0) : 0, gx: e && typeof e.gx === 'number' ? e.gx : streak.goalX, j: e ? (e.j || 0) : 0, gj: e && typeof e.gj === 'number' ? e.gj : streak.goalJ, o: e ? (e.o || 0) : 0, go: e && typeof e.go === 'number' ? e.go : streak.goalO, k: e ? (e.k || 0) : 0, gk: e && typeof e.gk === 'number' ? e.gk : streak.goalK, h: e ? (e.h || 0) : 0, gh: e && typeof e.gh === 'number' ? e.gh : streak.goalH }; }
 function track(kind, delta) {
   if (delta > 0) markTile(kind);
   const e = dayEntry(today());
@@ -1172,7 +1201,7 @@ function maybePraise(kind) {
   if (!(goal > 0) || e[kind] !== goal) return;
   const pr = streak.praised[t] || (streak.praised[t] = {});
   if (pr[kind]) return; pr[kind] = true; saveStreak();
-  const other = ['f', 's', 'v', 'w', 'b', 'p', 'x', 'j', 'o', 'k'].some(k => k !== kind && e['g' + k] > 0 && (e[k] || 0) >= e['g' + k]);
+  const other = ['f', 's', 'v', 'w', 'b', 'p', 'x', 'j', 'o', 'k', 'h'].some(k => k !== kind && e['g' + k] > 0 && (e[k] || 0) >= e['g' + k]);
   const info = streakInfo();
   setTimeout(() => showPraise(kind, e[kind], info, other), 350);
 }
@@ -1180,7 +1209,7 @@ function showPraise(kind, count, info, other) {
   const p = PRAISE[Math.floor(Math.random() * PRAISE.length)];
   $('pEmoji').textContent = '🎉';
   $('pTitle').textContent = p[0] + ' (' + p[1] + ')';
-  let txt = 'Tagesziel erreicht: ' + count + ({ f: ' Präpositions-Flashcards', s: ' Präpositionssätze', v: ' Verb-Flashcards', w: ' Verbsätze', b: ' Satzbau-Aufgaben', p: ' Partikelverben', x: ' Verben mit allen Formen', j: ' Adjektiv-/Adverb-Sätze', o: ' hans/sin-Sätze', k: ' Partikelverb-Karten' })[kind] + ' heute geübt. ';
+  let txt = 'Tagesziel erreicht: ' + count + ({ f: ' Präpositions-Flashcards', s: ' Präpositionssätze', v: ' Verb-Flashcards', w: ' Verbsätze', b: ' Satzbau-Aufgaben', p: ' Partikelverben', x: ' Verben mit allen Formen', j: ' Adjektiv-/Adverb-Sätze', o: ' hans/sin-Sätze', k: ' Partikelverb-Karten', h: ' Hit-och-dit-Sätze' })[kind] + ' heute geübt. ';
   if (other) txt += 'Dein Streak-Tag stand schon, und jetzt hast du auch dieses Ziel geschafft.';
   else txt += '🔥 ' + info.cur + (info.cur === 1 ? ' Tag' : ' Tage') + ' in Folge.' + (MILESTONES[info.cur] ? ' ' + MILESTONES[info.cur] : '');
   $('pText').textContent = txt;
@@ -1194,13 +1223,13 @@ function goalLine(textEl, fillEl, count, goal) {
   textEl.textContent = 'Tagesziel: ' + count + ' von ' + goal + (done ? ' ✓' : '');
   fillEl.style.width = (goal > 0 ? Math.min(100, (count / goal) * 100) : 0) + '%';
 }
-function updateGoalLines() { const v = dayView(); goalLine($('fGoal'), $('fGFill'), v.f, v.gf); goalLine($('sGoal'), $('sGFill'), v.s, v.gs); goalLine($('vGoal'), $('vGFill'), v.v, v.gv); goalLine($('wGoal'), $('wGFill'), v.w, v.gw); if ($('qGoal')) goalLine($('qGoal'), $('qGFill'), v.s, v.gs); if ($('bGoal')) goalLine($('bGoal'), $('bGFill'), v.b, v.gb); if ($('pGoal')) goalLine($('pGoal'), $('pGFill'), v.p, v.gp); if ($('xGoal')) goalLine($('xGoal'), $('xGFill'), v.x, v.gx); if ($('jGoal')) goalLine($('jGoal'), $('jGFill'), v.j, v.gj); if ($('oGoal')) goalLine($('oGoal'), $('oGFill'), v.o, v.go); if ($('kGoal')) { const left = Math.max(0, v.gk - v.k); $('kGoal').textContent = left > 0 ? 'Tagesziel: noch ' + left : 'Tagesziel erreicht ✓'; $('kGFill').style.width = (v.gk > 0 ? Math.min(100, v.k / v.gk * 100) : 0) + '%'; } }
+function updateGoalLines() { const v = dayView(); goalLine($('fGoal'), $('fGFill'), v.f, v.gf); goalLine($('sGoal'), $('sGFill'), v.s, v.gs); goalLine($('vGoal'), $('vGFill'), v.v, v.gv); goalLine($('wGoal'), $('wGFill'), v.w, v.gw); if ($('qGoal')) goalLine($('qGoal'), $('qGFill'), v.s, v.gs); if ($('bGoal')) goalLine($('bGoal'), $('bGFill'), v.b, v.gb); if ($('pGoal')) goalLine($('pGoal'), $('pGFill'), v.p, v.gp); if ($('xGoal')) goalLine($('xGoal'), $('xGFill'), v.x, v.gx); if ($('jGoal')) goalLine($('jGoal'), $('jGFill'), v.j, v.gj); if ($('oGoal')) goalLine($('oGoal'), $('oGFill'), v.o, v.go); if ($('hGoal')) goalLine($('hGoal'), $('hGFill'), v.h, v.gh); if ($('kGoal')) { const left = Math.max(0, v.gk - v.k); $('kGoal').textContent = left > 0 ? 'Tagesziel: noch ' + left : 'Tagesziel erreicht ✓'; $('kGFill').style.width = (v.gk > 0 ? Math.min(100, v.k / v.gk * 100) : 0) + '%'; } }
 function renderHome() {
   const info = streakInfo(), v = dayView();
   $('streakMain').textContent = info.cur > 0 ? info.cur + (info.cur === 1 ? ' Tag' : ' Tage') + ' in Folge' : 'Noch kein Streak';
   $('streakBest').textContent = info.best > 0 ? 'Rekord: ' + info.best + (info.best === 1 ? ' Tag' : ' Tage') : '';
   if (info.todayDone) $('streakNote').textContent = 'Heute geschafft ✓ Dein Streak lebt.';
-  else $('streakNote').textContent = 'Für den heutigen Streak-Tag: noch ' + Math.max(0, v.gf - v.f) + ' Präpositions-Flashcards, ' + Math.max(0, v.gs - v.s) + ' Präpositionssätze, ' + Math.max(0, v.gv - v.v) + ' Verb-Flashcards, ' + Math.max(0, v.gw - v.w) + ' Verbsätze, ' + Math.max(0, v.gx - v.x) + ' Verben mit allen Formen, ' + Math.max(0, v.gb - v.b) + ' Satzbau-Aufgaben, ' + Math.max(0, v.gj - v.j) + ' Adjektiv/Adverb, ' + Math.max(0, v.go - v.o) + ' hans/sin, ' + Math.max(0, v.gk - v.k) + ' Partikelverb-Karten oder ' + Math.max(0, v.gp - v.p) + ' Partikelverben.';
+  else $('streakNote').textContent = 'Für den heutigen Streak-Tag: noch ' + Math.max(0, v.gf - v.f) + ' Präpositions-Flashcards, ' + Math.max(0, v.gs - v.s) + ' Präpositionssätze, ' + Math.max(0, v.gv - v.v) + ' Verb-Flashcards, ' + Math.max(0, v.gw - v.w) + ' Verbsätze, ' + Math.max(0, v.gx - v.x) + ' Verben mit allen Formen, ' + Math.max(0, v.gb - v.b) + ' Satzbau-Aufgaben, ' + Math.max(0, v.gj - v.j) + ' Adjektiv/Adverb, ' + Math.max(0, v.go - v.o) + ' hans/sin, ' + Math.max(0, v.gh - v.h) + ' Hit och dit, ' + Math.max(0, v.gk - v.k) + ' Partikelverb-Karten oder ' + Math.max(0, v.gp - v.p) + ' Partikelverben.';
   const dots = $('weekDots'); dots.textContent = '';
   for (let k = 6; k >= 0; k--) {
     const d = addDays(-k), [y, m, dd] = d.split('-').map(Number), wrap = document.createElement('div'); wrap.className = 'dayc';
@@ -1221,12 +1250,12 @@ function renderHome() {
   if (typeof formHome === 'function') formHome();
   tileStatus();
   if (typeof pvkHome === 'function') pvkHome();
-  if (typeof GQJ !== 'undefined') { GQJ.home(); GQO.home(); }
+  if (typeof GQJ !== 'undefined') { GQJ.home(); GQO.home(); GQH.home(); }
   renderMode(); if (typeof homeAnalysis === 'function') homeAnalysis();
 }
 // Kacheln: zuletzt geübt (Punkt) und Tagesziel (✓)
 const LS_LASTSEEN = 'schwedisch-app-lastseen-v1';
-const TILE_KIND = { goFRUM: 'f', goFTID: 'f', goFOVR: 'f', goSent: 's', goQuiz: 's', goVerb: 'v', goWork: 'w', goForm: 'x', goSatz: 'b', goAdj: 'j', goPoss: 'o', goPart: 'p', goPvk: 'k' };
+const TILE_KIND = { goFRUM: 'f', goFTID: 'f', goFOVR: 'f', goSent: 's', goQuiz: 's', goVerb: 'v', goWork: 'w', goForm: 'x', goSatz: 'b', goAdj: 'j', goPoss: 'o', goHod: 'h', goPart: 'p', goPvk: 'k' };
 let LASTSEEN = {}; try { const d = JSON.parse(localStorage.getItem(LS_LASTSEEN)); if (d && typeof d === 'object') LASTSEEN = d; } catch (e) {}
 function markTile(kind, tile) {
   let id = tile;
@@ -1295,7 +1324,7 @@ document.addEventListener('input', e => {
 })();
 function renderSoundToggle() { const b = $('soundToggle'); b.textContent = soundOn ? 'An' : 'Aus'; b.setAttribute('aria-pressed', String(soundOn)); const m = $('kMute'); if (m) { m.textContent = soundOn ? '🔊' : '🔇'; m.setAttribute('aria-label', soundOn ? 'Ton ausschalten' : 'Ton einschalten'); m.setAttribute('aria-pressed', String(!soundOn)); } }
 function renderEnToggle() { const b = $('enToggle'); b.textContent = enOn ? 'An' : 'Aus'; b.setAttribute('aria-pressed', String(enOn)); }
-function renderGoalModal() { renderTypeHint(); if (typeof ttsRenderSettings === 'function') ttsRenderSettings(); if (typeof kRevRender === 'function') kRevRender(); renderSoundToggle(); renderEnToggle(); renderMode(); renderUndelete(); $('gFv').textContent = streak.goalF; $('gSv').textContent = streak.goalS; $('gVv').textContent = streak.goalV; $('gWv').textContent = streak.goalW; $('gBv').textContent = streak.goalB; $('gPv').textContent = streak.goalP; $('gXv').textContent = streak.goalX; $('gJv').textContent = streak.goalJ; $('gOv').textContent = streak.goalO; $('gKv').textContent = streak.goalK; }
+function renderGoalModal() { renderTypeHint(); if (typeof ttsRenderSettings === 'function') ttsRenderSettings(); if (typeof kRevRender === 'function') kRevRender(); renderSoundToggle(); renderEnToggle(); renderMode(); renderUndelete(); $('gFv').textContent = streak.goalF; $('gSv').textContent = streak.goalS; $('gVv').textContent = streak.goalV; $('gWv').textContent = streak.goalW; $('gBv').textContent = streak.goalB; $('gPv').textContent = streak.goalP; $('gXv').textContent = streak.goalX; $('gJv').textContent = streak.goalJ; $('gOv').textContent = streak.goalO; $('gHv').textContent = streak.goalH; $('gKv').textContent = streak.goalK; }
 function changeGoal(kind, delta) {
   const key = 'goal' + kind.toUpperCase(); streak[key] = Math.min(200, Math.max(5, streak[key] + delta));
   const e = peekDay(today()); if (e) { e['g' + kind] = streak[key]; }
@@ -1312,6 +1341,7 @@ $('gWm').addEventListener('click', () => changeGoal('w', -5)); $('gWp').addEvent
 $('gBm').addEventListener('click', () => changeGoal('b', -5)); $('gBp').addEventListener('click', () => changeGoal('b', 5));
 $('gJm').addEventListener('click', () => changeGoal('j', -5)); $('gJp').addEventListener('click', () => changeGoal('j', 5));
 $('gOm').addEventListener('click', () => changeGoal('o', -5)); $('gOp').addEventListener('click', () => changeGoal('o', 5));
+$('gHm').addEventListener('click', () => changeGoal('h', -5)); $('gHp').addEventListener('click', () => changeGoal('h', 5));
 $('gXm').addEventListener('click', () => changeGoal('x', -5)); $('gXp').addEventListener('click', () => changeGoal('x', 5));
 $('gKm').addEventListener('click', () => changeGoal('k', -5)); $('gKp').addEventListener('click', () => changeGoal('k', 5));
 $('gPm').addEventListener('click', () => changeGoal('p', -5)); $('gPp').addEventListener('click', () => changeGoal('p', 5));
@@ -2556,7 +2586,9 @@ const QNOTE_DEFAULT = {
 let QNOTES = {}; try { const d = JSON.parse(localStorage.getItem(LS_QNOTES)); if (d && typeof d === 'object') QNOTES = d; } catch (e) {}
 const qNoteOf = p => (p in QNOTES) ? QNOTES[p] : (QNOTE_DEFAULT[p] || '');
 const QPAIRS = [['från', 'av'], ['i', 'på'], ['till', 'för'], ['för', 'åt'], ['till', 'åt'], ['om', 'på'], ['med', 'av'], ['vid', 'på'], ['över', 'om'], ['mot', 'till']];
-let qPair = 'från|av', qRound = [], qPos = 0, qScore = 0, qAnswered = false;
+let qPair = 'från|av', qRound = [], qPos = 0, qScore = 0, qAnswered = false, qLevel = 1;
+const LS_QLEVEL = 'schwedisch-app-quizlevel-v1';
+try { const l = Number(localStorage.getItem(LS_QLEVEL)); if (l === 1 || l === 2 || l === 3) qLevel = l; } catch (e) {}
 const LS_QPAIRS = 'schwedisch-app-quizpairs-v1';
 let QACTIVE = ['från|av', 'zeit', 'de:für:till|åt|för'].concat(["de:in:i|på|om|till", "de:an:på|vid|till", "de:auf:på|över|i", "de:vor:framför|före|av|för", "de:von:från|av|om", "de:über:över|om|via", "de:seit:sedan|i|på", "de:bei:hos|på|vid|i", "de:aus:från|ur|av", "de:nach:till|efter|enligt"]);
 try { const d = JSON.parse(localStorage.getItem(LS_QPAIRS)); if (Array.isArray(d) && d.length) QACTIVE = d.filter(x => typeof x === 'string' && (x === 'zeit' || x.indexOf('|') > 0)); } catch (e) {}
@@ -2830,7 +2862,7 @@ function qCounts(p) { const pool = qPool(p); if (qKind(p) !== 'pair') return [po
 function qLabel(p, withCount) {
   const k = qKind(p), c = withCount ? qCounts(p) : null;
   if (k === 'zeit') return 'Zeitpräpositionen' + (c ? ' (' + c[0] + ' Sätze)' : '');
-  if (k === 'de') { const [, g, os] = p.split(':'); return g + ' (' + os.split('|').join(', ') + ')' + (c ? ' · ' + c[0] + ' Sätze' : ''); }
+  if (k === 'de') { const [, g, os] = p.split(':'); return g + (qLevel >= 2 ? '' : ' (' + os.split('|').join(', ') + ')') + (c ? ' · ' + c[0] + ' Sätze' : ''); }
   const [a, b] = p.split('|'); return a + ' oder ' + b + (c ? ' (' + c[0] + ' / ' + c[1] + ' Sätze)' : '');
 }
 const qLine = p => qKind(p) === 'zeit' ? 'Zeit' : qKind(p) === 'de' ? p.split(':')[1] + ': ' + p.split(':')[2].split('|').join(' / ') : p.replace('|', ' / ');
@@ -2841,7 +2873,15 @@ function qPairOpts() {
   sel.value = qPair;
 }
 let qRoundPair = null;
+function qMixRound() {
+  qRoundPair = 'alle'; const seen = new Set(), pool = [];
+  QACTIVE.forEach(p => qPool(p).forEach(x => { if (seen.has(x.sv)) return; seen.add(x.sv); x.grp = p; pool.push(x); }));
+  qRound = pool.sort(() => Math.random() - 0.5).slice(0, 10);
+  qRound.forEach(q => { const f = qOptsOf(q.grp); q.opts = f ? f.slice() : ZEIT_DIST.filter(x => x !== q.ans).sort(() => Math.random() - 0.5).slice(0, 3).concat([q.ans]); });
+  qPos = 0; qScore = 0; renderQuiz();
+}
 function qNewRound() {
+  if (qLevel === 3) { qMixRound(); return; }
   if (QACTIVE.indexOf(qPair) < 0 && QACTIVE.length) { qPair = QACTIVE[0]; try { localStorage.setItem(LS_QPAIR, qPair); } catch (e) {} }
   qRoundPair = qPair;
   const pool = qPool(qPair), groups = {};
@@ -2859,7 +2899,9 @@ function qNewRound() {
 function renderQNote() { const t = qNoteOf(qPair), el = $('qNote'); el.textContent = t || 'Noch keine Merkhilfe für dieses Paar. Tippe oben rechts auf ✎, um eine eigene Erklärung anzulegen.'; el.classList.toggle('empty', !t); }
 function renderQuiz() {
   updateGoalLines(); qPairOpts(); renderQNote();
-  if (qRoundPair !== qPair && qRoundPair !== 'fehler') { qNewRound(); return; }
+  [1, 2, 3].forEach(n => $('qL' + n).classList.toggle('on', n === qLevel));
+  $('qPairRow').classList.toggle('hidden', qLevel === 3); $('qNoteBox').classList.toggle('hidden', qLevel === 3);
+  if (qRoundPair !== (qLevel === 3 ? 'alle' : qPair) && qRoundPair !== 'fehler') { qNewRound(); return; }
   const done = qPos >= qRound.length;
   $('qPlay').classList.toggle('hidden', done || !qRound.length); $('qDone').classList.toggle('hidden', !done || !qRound.length);
   $('qProgress').style.width = (qRound.length ? qPos / qRound.length * 100 : 0) + '%';
@@ -2871,31 +2913,45 @@ function renderQuiz() {
     return;
   }
   const q = qRound[qPos]; qAnswered = false;
-  $('qCounter').textContent = (qRoundPair === 'fehler' ? 'Fehler-Runde · ' : '') + 'Satz ' + (qPos + 1) + ' von ' + qRound.length + ' · ' + qScore + ' richtig';
+  $('qCounter').textContent = (qRoundPair === 'fehler' ? 'Fehler-Runde · ' : qRoundPair === 'alle' ? 'Gemischt · ' : '') + 'Satz ' + (qPos + 1) + ' von ' + qRound.length + ' · ' + qScore + ' richtig';
   $('qDe').textContent = q.de; setEn('qEn', q.en);
   const sv = $('qSv'); sv.textContent = ''; sv.append(q.pre); const g = document.createElement('span'); g.className = 'qgap'; g.id = 'qGap'; g.textContent = '?'; sv.append(g, q.post);
+  const typed = qLevel >= 2;
+  if (typed) { g.className = ''; g.textContent = ''; const inp = document.createElement('input'); inp.className = 'blank'; inp.id = 'qTypeIn'; inp.type = 'text'; ['autocomplete', 'autocapitalize', 'autocorrect'].forEach(x => inp.setAttribute(x, 'off')); inp.spellcheck = false; inp.setAttribute('enterkeyhint', 'done'); inp.setAttribute('aria-label', 'Fehlende Präposition'); inp.dataset.ans = JSON.stringify([q.ans]); inp.style.width = Math.max(6, q.ans.length + 2) + 'ch';
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); qTypeCheck(); } });
+    inp.addEventListener('input', () => { if (inp.value.trim().toLowerCase() === q.ans.toLowerCase()) setTimeout(() => { if (!qAnswered && inp.isConnected) qTypeCheck(); }, 250); });
+    g.appendChild(inp); }
+  $('qTypeRow').classList.toggle('hidden', !typed); $('qChars').classList.toggle('hidden', !typed);
   $('qCard').className = 'scard qcard'; $('qFeed').textContent = ''; $('qFeed').className = 'sfeed'; $('qInfo').textContent = '';
   const ch = $('qChoices'); ch.textContent = ''; ch.classList.toggle('many', q.opts.length > 2);
-  q.opts.forEach((o, n) => { const b = document.createElement('button'); b.className = 'primary'; b.textContent = o; b.dataset.n = String(n + 1); b.addEventListener('click', () => qChoose(o)); ch.appendChild(b); });
-  ch.classList.remove('hidden'); $('qNextRow').classList.add('hidden');
+  if (!typed) q.opts.forEach((o, n) => { const b = document.createElement('button'); b.className = 'primary'; b.textContent = o; b.dataset.n = String(n + 1); b.addEventListener('click', () => qChoose(o)); ch.appendChild(b); });
+  ch.classList.toggle('hidden', typed); $('qNextRow').classList.add('hidden');
+  if (typed) autoFocus($('qTypeIn'));
 }
 function qChoose(w) {
   if (qAnswered || qPos >= qRound.length) return; qAnswered = true;
   const q = qRound[qPos], ok = w.toLowerCase() === q.ans.toLowerCase();
   if (ok) qScore++;
-  $('qGap').textContent = q.word; $('qCard').classList.add(ok ? 'ok' : 'bad');
-  $('qFeed').textContent = ok ? 'Richtig ✓' : 'Leider falsch – richtig ist „' + q.ans + '“.'; $('qFeed').className = 'sfeed ' + (ok ? 'ok' : 'bad');
+  const gp = $('qGap'); gp.className = 'qgap'; gp.textContent = q.word; $('qCard').classList.add(ok ? 'ok' : 'bad');
+  $('qFeed').textContent = ok ? 'Richtig ✓' : !w ? 'Lösung: „' + q.ans + '“.' : 'Leider falsch – richtig ist „' + q.ans + '“.'; $('qFeed').className = 'sfeed ' + (ok ? 'ok' : 'bad');
   const info = $('qInfo'); info.textContent = '';
   const line = (h, t) => { const d = document.createElement('div'); d.className = 'qwhy'; const b = document.createElement('b'); b.textContent = h; d.append(b, ' ' + t); info.appendChild(d); };
   line(ok ? 'Warum „' + q.ans + '“?' : 'Richtig ist „' + q.ans + '“:', q.x || ('„' + q.ans + '“ steht für ' + (PREP_INFO[q.ans] || 'eine andere Verwendung') + '.'));
-  if (!ok) { const p = w.toLowerCase(); line('Warum nicht „' + p + '“?', PREP_INFO[p] ? '„' + p + '“ steht für ' + PREP_INFO[p] + '. Das passt hier nicht.' : 'Das passt hier nicht.'); }
+  if (q.grp && qRoundPair === 'alle') line('Gruppe:', qLabel(q.grp, false));
+  if (!ok && w) { const p = w.toLowerCase(); line('Warum nicht „' + p + '“?', PREP_INFO[p] ? '„' + p + '“ steht für ' + PREP_INFO[p] + '. Das passt hier nicht.' : 'Das passt hier nicht.'); }
   const full = document.createElement('div'); full.className = 'qfull'; full.textContent = 'Vollständiger Satz: ' + q.sv; info.appendChild(full);
 
-  $('qChoices').classList.add('hidden'); $('qNextRow').classList.remove('hidden');
+  $('qChoices').classList.add('hidden'); $('qTypeRow').classList.add('hidden'); $('qChars').classList.add('hidden'); $('qNextRow').classList.remove('hidden');
+  if (DESKTOP) setTimeout(() => $('qNext').focus({ preventScroll: true }), 40);
   playSwipe(ok ? 'known' : 'again'); track('s', 1);
   logAnswer({ src: 'quiz', v: qRoundPair, ans: q.ans.toLowerCase(), pick: w.toLowerCase(), ok, pre: q.pre, word: q.word, post: q.post, de: q.de, en: q.en, opts: q.opts });
 }
 $('qNext').addEventListener('click', () => { qPos++; renderQuiz(); });
+function qTypeCheck() { if (qAnswered) return; const inp = $('qTypeIn'); if (!inp) return; const v = inp.value.trim(); if (!v) { $('qFeed').textContent = 'Gib zuerst eine Präposition ein.'; $('qFeed').className = 'sfeed'; inp.focus(); return; } qChoose(v); }
+$('qCheck').addEventListener('click', qTypeCheck);
+$('qReveal').addEventListener('click', () => { if (qAnswered) return; const inp = $('qTypeIn'), v = inp ? inp.value.trim() : '', q = qRound[qPos]; if (q && v && v.toLowerCase() === q.ans.toLowerCase()) qChoose(v); else qChoose(''); });
+[1, 2, 3].forEach(n => $('qL' + n).addEventListener('click', () => { qLevel = n; try { localStorage.setItem(LS_QLEVEL, String(n)); } catch (e) {} qRoundPair = null; qNewRound(); }));
+[].slice.call(document.querySelectorAll('#qChars button')).forEach(b => { b.addEventListener('mousedown', e => e.preventDefault()); b.addEventListener('click', () => { const inp = $('qTypeIn'); if (!inp || qAnswered) return; inp.setRangeText(b.dataset.ch, inp.selectionStart, inp.selectionEnd, 'end'); inp.focus(); inp.dispatchEvent(new Event('input', { bubbles: true })); }); });
 $('qAgain').addEventListener('click', qNewRound);
 $('qPairsBtn').addEventListener('click', () => {
   const sugg = QPAIRS.map(([a, b]) => a + '|' + b).filter(p => QACTIVE.indexOf(p) < 0).map(p => { const [na, nb] = qCounts(p); return p.replace('|', ' / ') + ' (' + na + ' / ' + nb + ')'; });
@@ -3004,7 +3060,7 @@ function startErrorRound() {
 function renderStats() {
   const body = $('anaBody'); body.textContent = ''; const n = STATS.length;
   const sc = satzAnalysisCard(); if (sc) body.appendChild(sc);
-  [GQJ.card(), GQO.card()].forEach(c => { if (c) body.appendChild(c); });
+  [GQJ.card(), GQO.card(), GQH.card()].forEach(c => { if (c) body.appendChild(c); });
   const pac = typeof partAnalysisCard === 'function' ? partAnalysisCard() : null; if (pac) body.appendChild(pac);
   if (n < ANA_MIN) {
     const c = el('div', 'acard'); c.append(el('h3', null, 'Noch nicht genug Daten'), el('p', 'an', 'Die Analyse öffnet sich ab ' + ANA_MIN + ' Antworten, damit sie aussagekräftig ist. Bisher: ' + n + '. Jede Quizfrage und jede Aufgabe bei „Präpositionen üben“ zählt.'));
@@ -4379,6 +4435,7 @@ function makeGQ(cfg) {
   let lv = 'B1', stage = 1, log = [], round = [], pos = 0, score = 0, done = false, cur = null;
   try { const l = localStorage.getItem(LS_LV); if (GQ_LEVELS.indexOf(l) >= 0) lv = l; const s = Number(localStorage.getItem(LS_ST)); if (s === 1 || s === 2) stage = s; const d = JSON.parse(localStorage.getItem(LS_LOG)); if (Array.isArray(d)) log = d; } catch (e) {}
   const typing = () => stage === 2 || lv === 'C2';
+  const okv = (v, g) => [g.a].concat(g.alt || []).some(a => String(v).trim().toLowerCase() === a.toLowerCase());
   const capOf = (w, ref) => /^[A-ZÅÄÖ]/.test(ref) ? w.charAt(0).toUpperCase() + w.slice(1) : w;
   function optsFor(it, g) {
     if (cfg.key === 'o') {
@@ -4403,7 +4460,8 @@ function makeGQ(cfg) {
       const gi = Number(m[1]), g = it.gaps[gi], st = cur.res[gi];
       if (mode === 'type' && st === undefined) {
         const inp = document.createElement('input'); inp.className = 'blank gqin'; inp.dataset.gi = String(gi); inp.type = 'text'; ['autocomplete', 'autocapitalize', 'autocorrect'].forEach(x => inp.setAttribute(x, 'off')); inp.spellcheck = false; inp.setAttribute('enterkeyhint', 'done'); inp.setAttribute('aria-label', 'Lücke ' + (gi + 1));
-        inp.style.width = Math.max(7, g.a.length + 2) + 'ch'; inp.dataset.ans = JSON.stringify([g.a]);
+        inp.style.width = Math.max(7, g.a.length + 2) + 'ch'; inp.dataset.ans = JSON.stringify([g.a].concat(g.alt || []));
+        if (cfg.autoCheck) inp.addEventListener('input', () => { const all = [].slice.call(document.querySelectorAll('#' + k + 'Sv input')); if (all.length && all.every(x => okv(x.value, cur.it.gaps[Number(x.dataset.gi)]))) setTimeout(() => { if (!done && all.every(x => x.isConnected)) check(); }, 250); });
         inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const all = [].slice.call(document.querySelectorAll('#' + k + 'Sv input')); const n = all.indexOf(inp); if (n < all.length - 1) all[n + 1].focus(); else check(); } });
         inp.addEventListener('focus', () => { cur.lastInput = inp; });
         sv.append(inp);
@@ -4425,6 +4483,7 @@ function makeGQ(cfg) {
     P('Counter').textContent = 'Satz ' + (pos + 1) + ' von ' + round.length + ' · ' + score + ' richtig' + (it.lv !== lv ? ' · Wiederholung ' + it.lv : '') + (it.gaps.length > 1 ? ' · ' + it.gaps.length + ' Lücken' : '');
     P('Card').className = 'scard qcard'; P('Feed').textContent = ''; P('Feed').className = 'sfeed'; P('Info').textContent = '';
     P('De').textContent = it.de; setEn(k + 'En', it.en);
+    if (cfg.hint) { const h = cfg.hint(it, lv); if (h) P('Info').appendChild(el('div', 'gqhint', h)); }
     P('NextRow').classList.add('hidden');
     if (!typing()) { P('TypeRow').classList.add('hidden'); P('Chars').classList.add('hidden'); showPick(); }
     else {
@@ -4440,7 +4499,7 @@ function makeGQ(cfg) {
     optsFor(it, g).sort(() => Math.random() - 0.5).forEach((o, n) => { const b = el('button', null, o); b.dataset.n = String(n + 1); b.addEventListener('click', () => pick(o, b)); ch.appendChild(b); });
   }
   function pick(o, b) {
-    if (done) return; const it = cur.it, g = it.gaps[cur.gi], ok = o.toLowerCase() === g.a.toLowerCase();
+    if (done) return; const it = cur.it, g = it.gaps[cur.gi], ok = okv(o, g);
     cur.res[cur.gi] = ok; cur.picks[cur.gi] = o;
     if (cur.gi < it.gaps.length - 1) {
       if (!ok) { P('Feed').textContent = 'Lücke ' + (cur.gi + 1) + ': richtig wäre „' + g.a + '“.'; P('Feed').className = 'sfeed bad'; } else { P('Feed').textContent = ''; }
@@ -4454,7 +4513,9 @@ function makeGQ(cfg) {
     ins.forEach(i => { const gi = Number(i.dataset.gi), g = it.gaps[gi], v = i.value.trim(); i.dataset.v = v;
       if (v.toLowerCase() !== g.a.toLowerCase() && !cur.tries[gi] && strip(v) === strip(g.a)) { accentOnly = true; cur.tries[gi] = 1; } });
     if (accentOnly) { P('Feed').textContent = 'Fast – achte auf å, ä und ö.'; P('Feed').className = 'sfeed bad'; return; }
-    ins.forEach(i => { const gi = Number(i.dataset.gi); cur.res[gi] = i.dataset.v.toLowerCase() === it.gaps[gi].a.toLowerCase(); cur.picks[gi] = i.dataset.v; });
+    if (cfg.near) { const msgs = []; ins.forEach(i => { const gi = Number(i.dataset.gi), g = it.gaps[gi], v = i.dataset.v; if (okv(v, g) || cur.tries[gi]) return; const m = cfg.near(g, v); if (m) { cur.tries[gi] = 1; msgs.push((ins.length > 1 ? 'Lücke ' + (gi + 1) + ': ' : '') + m); i.select(); } });
+      if (msgs.length) { P('Feed').textContent = msgs.join(' '); P('Feed').className = 'sfeed near'; return; } }
+    ins.forEach(i => { const gi = Number(i.dataset.gi); cur.res[gi] = okv(i.dataset.v, it.gaps[gi]); cur.picks[gi] = i.dataset.v; });
     finish();
   }
   function finish() {
@@ -4470,7 +4531,7 @@ function makeGQ(cfg) {
     const info = P('Info'); info.textContent = '';
     it.gaps.forEach((g, i) => {
       const box = el('div', 'gqgap');
-      box.appendChild(el('div', 'slabel', (it.gaps.length > 1 ? 'LÜCKE ' + (i + 1) + ': ' + g.a.toUpperCase() + (cur.res[i] === true ? ' ✓' : ' ✗ (' + (cur.picks[i] || '–') + ')') : cfg.key === 'j' ? 'WORAUF BEZIEHT ES SICH?' : 'WEM GEHÖRT ES?')));
+      box.appendChild(el('div', 'slabel', (it.gaps.length > 1 ? 'LÜCKE ' + (i + 1) + ': ' + g.a.toUpperCase() + (cur.res[i] === true ? ' ✓' : ' ✗ (' + (cur.picks[i] || '–') + ')') : cfg.label ? cfg.label : cfg.key === 'j' ? 'WORAUF BEZIEHT ES SICH?' : 'WEM GEHÖRT ES?')));
       cfg.explain(g, box); info.appendChild(box);
     });
     if (it.note) { const n = el('div', 'gqnote'); const isF = /^(Falle|Doppelfalle|Dreifachfalle)/.test(it.note), isG = /^Grenzfall/.test(it.note); if (isG) n.classList.add('grenz'); n.append(el('div', 'gqnoteh', isF ? 'ACHTUNG: FALLE' : isG ? 'GRENZFALL' : 'HINWEIS'), el('div', null, it.note.replace(/^(Dreifachfalle|Doppelfalle|Falle|Grenzfall):\s*/, ''))); info.appendChild(n); }
@@ -4504,6 +4565,17 @@ function makeGQ(cfg) {
 }
 const GQJ = makeGQ({ key: 'j', view: 'Adj', title: 'Adjektiv oder Adverb', data: GQ_ADJ, explain: adjExplain });
 const GQO = makeGQ({ key: 'o', view: 'Poss', title: 'hans oder sin', data: GQ_POSS, explain: possExplain });
+const GQ_HOD = [{"lv": "A1", "de": "Ich bin heute zu Hause.", "en": "I'm at home today.", "sv": "Jag är {0} i dag.", "gaps": [{"a": "hemma", "o": ["hemma", "hem"], "w": "Wo bin ich? Ort → hemma."}], "note": "", "h": "hem"}, {"lv": "A1", "de": "Ich gehe jetzt nach Hause.", "en": "I'm going home now.", "sv": "Jag går {0} nu.", "gaps": [{"a": "hem", "o": ["hem", "hemma"], "w": "Wohin gehe ich? Ziel → hem."}], "note": "", "h": "hem"}, {"lv": "A1", "de": "Die Kinder spielen draußen.", "en": "The kids are playing outside.", "sv": "Barnen leker {0}.", "gaps": [{"a": "ute", "o": ["ute", "ut"], "w": "Wo spielen sie? Ort → ute."}], "note": "", "h": "ut"}, {"lv": "A1", "de": "Komm rein, es ist kalt!", "en": "Come in, it's cold!", "sv": "Kom {0}, det är kallt!", "gaps": [{"a": "in", "o": ["in", "inne"], "w": "Wohin? Bewegung nach drinnen → in."}], "note": "", "h": "in"}, {"lv": "A1", "de": "Die Katze ist drinnen im Haus.", "en": "The cat is inside the house.", "sv": "Katten är {0} i huset.", "gaps": [{"a": "inne", "o": ["inne", "in"], "w": "Wo ist die Katze? Ort → inne."}], "note": "", "h": "in"}, {"lv": "A1", "de": "Sie geht mit dem Hund raus.", "en": "She's taking the dog out.", "sv": "Hon går {0} med hunden.", "gaps": [{"a": "ut", "o": ["ut", "ute"], "w": "Wohin geht sie? Ziel → ut."}], "note": "", "h": "ut"}, {"lv": "A1", "de": "Mama ist oben auf dem Dachboden.", "en": "Mum's up in the attic.", "sv": "Mamma är {0} på vinden.", "gaps": [{"a": "uppe", "o": ["uppe", "upp"], "w": "Wo ist sie? Ort → uppe."}], "note": "", "h": "upp"}, {"lv": "A1", "de": "Er geht runter in den Keller.", "en": "He's going down to the basement.", "sv": "Han går {0} i källaren.", "gaps": [{"a": "ner", "o": ["ner", "nere"], "w": "Wohin geht er? Ziel → ner."}], "note": "", "h": "ner"}, {"lv": "A1", "de": "Wo bist du? – Ich bin hier!", "en": "Where are you? – I'm over here!", "sv": "Var är du? – Jag är {0}!", "gaps": [{"a": "här", "o": ["här", "hit"], "w": "Wo bin ich? Ort → här."}], "note": "", "h": "här"}, {"lv": "A1", "de": "Komm her!", "en": "Come here!", "sv": "Kom {0}!", "gaps": [{"a": "hit", "o": ["hit", "här"], "w": "Wohin? Ziel → hit."}], "note": "", "h": "här"}, {"lv": "A2", "de": "Stockholm ist schön. Sollen wir im Sommer dorthin fahren?", "en": "Stockholm is lovely. Shall we go there this summer?", "sv": "Stockholm är fint. Ska vi åka {0} i sommar?", "gaps": [{"a": "dit", "o": ["dit", "där", "ditåt"], "w": "Wohin fahren wir? Ziel → dit."}], "note": "", "h": "där"}, {"lv": "A2", "de": "Wir wohnen in Uppsala. Wir sind vor zwei Jahren dorthin gezogen.", "en": "We live in Uppsala. We moved there two years ago.", "sv": "Vi bor i Uppsala. Vi flyttade {0} för två år sedan.", "gaps": [{"a": "dit", "o": ["dit", "där", "därifrån"], "w": "Wohin sind wir gezogen? Ziel → dit."}], "note": "", "h": "där"}, {"lv": "A2", "de": "Der Bus ist gleich am Bahnhof.", "en": "The bus will be at the station soon.", "sv": "Bussen är snart {0} vid stationen.", "gaps": [{"a": "framme", "o": ["framme", "fram", "framåt"], "w": "framme = angekommen sein (Ort)."}], "note": "", "h": "fram"}, {"lv": "A2", "de": "Kannst du nach vorne an die Tafel kommen?", "en": "Can you come up to the board?", "sv": "Kan du komma {0} till tavlan?", "gaps": [{"a": "fram", "o": ["fram", "framme", "framåt"], "w": "Wohin? Ziel nach vorne → fram."}], "note": "", "h": "fram"}, {"lv": "A2", "de": "Mein Schlüssel ist weg. Ich finde ihn nicht.", "en": "My key's gone. I can't find it.", "sv": "Min nyckel är {0}. Jag hittar den inte.", "gaps": [{"a": "borta", "o": ["borta", "bort", "bortåt"], "w": "Zustand: weg sein → borta."}], "note": "", "h": "bort"}, {"lv": "A2", "de": "Wirf die alten Zeitungen weg!", "en": "Throw those old newspapers out!", "sv": "Släng {0} de gamla tidningarna!", "gaps": [{"a": "bort", "o": ["bort", "borta", "bortifrån"], "w": "Wohin? Weg (Bewegung) → bort."}], "note": "", "h": "bort"}, {"lv": "A2", "de": "Sie rennt hoch in ihr Zimmer.", "en": "She runs up to her room.", "sv": "Hon springer {0} till sitt rum.", "gaps": [{"a": "upp", "o": ["upp", "uppe", "uppåt"], "w": "Wohin rennt sie? Ziel → upp."}], "note": "", "h": "upp"}, {"lv": "A2", "de": "Ich war den ganzen Tag draußen und bin müde.", "en": "I've been outside all day and I'm tired.", "sv": "Jag har varit {0} hela dagen och är trött.", "gaps": [{"a": "ute", "o": ["ute", "ut", "utifrån"], "w": "Wo war ich? Ort → ute."}], "note": "", "h": "ut"}, {"lv": "A2", "de": "Die Kinder sitzen hinten im Auto.", "en": "The kids are sitting in the back of the car.", "sv": "Barnen sitter {0} i bilen.", "gaps": [{"a": "bak", "o": ["bak", "bakåt", "bakifrån"], "w": "Wo sitzen sie? Ort hinten → bak."}], "note": "", "h": "bak"}, {"lv": "A2", "de": "Wie lange wohnst du schon hier?", "en": "How long have you lived here?", "sv": "Hur länge har du bott {0}?", "gaps": [{"a": "här", "o": ["här", "hit", "härifrån"], "w": "Wo wohnst du? Ort → här."}], "note": "", "h": "här"}, {"lv": "B1", "de": "Ich rufe dich von zu Hause an, wenn ich gegessen habe.", "en": "I'll call you from home once I've eaten.", "sv": "Jag ringer dig {0} när jag har ätit.", "gaps": [{"a": "hemifrån", "o": ["hemifrån", "hemma", "hem", "hemåt"], "w": "Woher rufe ich an? Herkunft → hemifrån."}], "note": ""}, {"lv": "B1", "de": "Er betrachtete die Stadt von oben und fand, dass alles klein aussah.", "en": "He looked down on the city and thought everything looked tiny.", "sv": "Han tittade på staden {0} och tyckte att allt såg litet ut.", "gaps": [{"a": "uppifrån", "o": ["uppifrån", "uppe", "uppåt", "upp"], "w": "Von wo aus schaut er? Herkunft → uppifrån."}], "note": ""}, {"lv": "B1", "de": "Das Auto kam von hinten und fuhr direkt in uns hinein.", "en": "The car came from behind and drove straight into us.", "sv": "Bilen kom {0} och körde rakt in i oss.", "gaps": [{"a": "bakifrån", "o": ["bakifrån", "bak", "bakåt", "bakom"], "w": "Woher kam das Auto? Herkunft → bakifrån."}], "note": ""}, {"lv": "B1", "de": "Die Straße fällt zum See hin ab.", "en": "The road slopes down towards the lake.", "sv": "Vägen sluttar {0} mot sjön.", "gaps": [{"a": "neråt", "o": ["neråt", "nere", "ner", "nerifrån"], "w": "In welche Richtung? Richtung → neråt (formell: nedåt).", "alt": ["nedåt"]}], "note": ""}, {"lv": "B1", "de": "Wir waren das ganze Wochenende weg, deshalb ist der Kühlschrank leer.", "en": "We've been away all weekend, so the fridge is empty.", "sv": "Vi har varit {0} hela helgen, så kylskåpet är tomt.", "gaps": [{"a": "borta", "o": ["borta", "bort", "bortifrån", "bortåt"], "w": "Wo waren wir? Ort (abwesend) → borta."}], "note": ""}, {"lv": "B1", "de": "Wie weit ist es von hier zum Bahnhof?", "en": "How far is it from here to the station?", "sv": "Hur långt är det {0} till stationen?", "gaps": [{"a": "härifrån", "o": ["härifrån", "här", "hit", "hitåt"], "w": "Von wo aus? Herkunft → härifrån."}], "note": ""}, {"lv": "B1", "de": "Er wich langsam rückwärts zur Tür zurück.", "en": "He slowly backed towards the door.", "sv": "Han backade sakta {0} mot dörren.", "gaps": [{"a": "bakåt", "o": ["bakåt", "bakifrån", "bak", "bakom"], "w": "In welche Richtung? Richtung → bakåt."}], "note": ""}, {"lv": "B1", "de": "Wir hörten Musik aus der Wohnung.", "en": "We could hear music coming from inside the flat.", "sv": "Vi hörde musik {0} lägenheten.", "gaps": [{"a": "inifrån", "o": ["inifrån", "inne", "in", "inåt"], "w": "Woher kommt die Musik? Von drinnen → inifrån."}], "note": ""}, {"lv": "B1", "de": "Die Tür geht nach innen auf, nicht nach außen.", "en": "The door opens inwards, not outwards.", "sv": "Dörren öppnas {0}, inte utåt.", "gaps": [{"a": "inåt", "o": ["inåt", "in", "inne", "inifrån"], "w": "In welche Richtung? Richtung → inåt."}], "note": ""}, {"lv": "B1", "de": "Als es dunkel wurde, machten wir uns auf den Heimweg.", "en": "When it got dark, we started heading home.", "sv": "När det blev mörkt började vi gå {0}.", "gaps": [{"a": "hemåt", "o": ["hemåt", "hem", "hemma", "hemifrån"], "w": "In Richtung nach Hause (unterwegs) → hemåt."}], "note": ""}, {"lv": "B2", "de": "Die Kamera filmte ihn von vorne, sodass alle sein Gesicht sehen konnten.", "en": "The camera filmed him from the front, so everyone could see his face.", "sv": "Kameran filmade honom {0}, så att alla kunde se hans ansikte.", "gaps": [{"a": "framifrån", "o": ["framifrån", "framme", "framåt", "fram"], "w": "Von wo aus? Herkunft → framifrån."}], "note": ""}, {"lv": "B2", "de": "Nach außen wirkt er ruhig, aber innerlich ist er nervös.", "en": "He seems calm on the outside, but inside he's nervous.", "sv": "Han verkar lugn {0}, men inombords är han nervös.", "gaps": [{"a": "utåt", "o": ["utåt", "ute", "utifrån", "ut"], "w": "utåt = nach außen hin (übertragen)."}], "note": ""}, {"lv": "B2", "de": "Als wir erst einmal dort angekommen waren, wollte niemand mehr nach Hause.", "en": "Once we'd got there, nobody wanted to go home.", "sv": "När vi väl hade kommit {0} ville ingen gå hem igen.", "gaps": [{"a": "dit", "o": ["dit", "där", "därifrån", "ditåt"], "w": "Wohin gekommen? Ziel → dit."}], "note": ""}, {"lv": "B2", "de": "Wir haben zehn Jahre in Malmö gewohnt, sind aber von dort weggezogen, als die Kinder in die Schule kamen.", "en": "We lived in Malmö for ten years but moved away when the kids started school.", "sv": "Vi bodde i Malmö i tio år men flyttade {0} när barnen började skolan.", "gaps": [{"a": "därifrån", "o": ["därifrån", "dit", "där", "ditåt"], "w": "Von dort weg → därifrån."}], "note": ""}, {"lv": "B2", "de": "Wenn man das Problem von außen betrachtet, wirkt es einfach.", "en": "Looked at from the outside, the problem seems simple.", "sv": "Om man ser på problemet {0}, verkar det enkelt.", "gaps": [{"a": "utifrån", "o": ["utifrån", "ute", "utåt", "ut"], "w": "Perspektiv von außen → utifrån."}], "note": ""}, {"lv": "B2", "de": "Der Aufstieg auf den Berg dauerte eine Stunde, der Weg hinunter nur zwanzig Minuten.", "en": "It took an hour to climb up the mountain but only twenty minutes to get back down.", "sv": "Det tog en timme att klättra {0} på berget men bara tjugo minuter att komma {1} igen.", "gaps": [{"a": "upp", "o": ["upp", "uppe", "uppåt", "uppifrån"], "w": "Wohin klettern? Ziel → upp."}, {"a": "ner", "o": ["ner", "nere", "neråt", "nerifrån"], "w": "Wohin kommen? Ziel → ner.", "alt": ["ned"]}], "note": ""}, {"lv": "B2", "de": "Wo ist Lisa? – Sie ist draußen und holt die Post, sie kommt gleich wieder rein.", "en": "Where's Lisa? – She's outside getting the post, she'll be back in a minute.", "sv": "Var är Lisa? – Hon är {0} och hämtar posten, hon kommer snart {1} igen.", "gaps": [{"a": "ute", "o": ["ute", "ut", "utifrån", "utåt"], "w": "Wo ist sie? Ort → ute."}, {"a": "in", "o": ["in", "inne", "inifrån", "inåt"], "w": "Wohin kommt sie? Ziel → in."}], "note": ""}, {"lv": "B2", "de": "Die Preise sind in den letzten Jahren nur gestiegen.", "en": "Prices have only gone up in recent years.", "sv": "Priserna har bara gått {0} de senaste åren.", "gaps": [{"a": "uppåt", "o": ["uppåt", "uppe", "uppifrån", "upp"], "w": "gå uppåt = steigen (Tendenz); „upp“ geht auch.", "alt": ["upp"]}], "note": ""}, {"lv": "B2", "de": "Sie schaute aus dem Fenster und sah, dass es schneite.", "en": "She looked out of the window and saw that it was snowing.", "sv": "Hon tittade {0} genom fönstret och såg att det snöade.", "gaps": [{"a": "ut", "o": ["ut", "ute", "utåt", "utifrån"], "w": "Blickrichtung hinaus → ut."}], "note": ""}, {"lv": "B2", "de": "Er saß ganz hinten im Saal und hörte deshalb fast nichts.", "en": "He was sitting right at the back of the hall, so he could hardly hear a thing.", "sv": "Han satt längst {0} i salen, så han hörde nästan ingenting.", "gaps": [{"a": "bak", "o": ["bak", "bakåt", "bakre", "bakom"], "w": "längst bak = ganz hinten (Ort)."}], "note": ""}, {"lv": "C1", "de": "Weil es regnete, warteten wir drinnen hinter der Tür, obwohl wir eigentlich draußen sein wollten.", "en": "Because it was raining, we waited just inside the door, even though we really wanted to be outside.", "sv": "Eftersom det regnade väntade vi {0} dörren, fast vi egentligen ville vara ute.", "gaps": [{"a": "innanför", "o": ["innanför", "inne", "inom", "inifrån", "in"], "w": "Mit Bezugswort („dörren“) → innanför."}], "note": ""}, {"lv": "C1", "de": "Die Karten für die vorderen Reihen waren ausverkauft, also mussten wir ganz hinten sitzen.", "en": "The tickets for the front rows had sold out, so we had to sit right at the back.", "sv": "Biljetterna till de {0} raderna var slutsålda, så vi fick sitta längst bak.", "gaps": [{"a": "främre", "o": ["främre", "främst", "framme", "framför", "fram"], "w": "Adjektiv vor „raderna“: die vorderen → främre."}], "note": ""}, {"lv": "C1", "de": "Die Hütte liegt auf der anderen Seite des Sees und ist nur zu sehen, wenn sich der Nebel lichtet.", "en": "The cabin is on the far side of the lake and can only be seen when the mist lifts.", "sv": "Stugan ligger på {0} sidan av sjön och syns bara när dimman lättar.", "gaps": [{"a": "bortre", "o": ["bortre", "borterst", "bortom", "borta", "bortåt"], "w": "Adjektiv vor „sidan“: die jenseitige → bortre."}], "note": ""}, {"lv": "C1", "de": "Es dauerte nicht lange, bis sich fast hundert Menschen auf dem Platz versammelt hatten.", "en": "Before long, close to a hundred people had gathered in the square.", "sv": "Det dröjde inte länge förrän {0} hundra personer hade samlats på torget.", "gaps": [{"a": "bortåt", "o": ["bortåt", "bortom", "borta", "bortre", "bortifrån"], "w": "Vor einer Zahl heißt bortåt „ungefähr, fast“."}], "note": ""}, {"lv": "C1", "de": "Wie aus der Tabelle unten hervorgeht, ist der Umsatz in jedem Quartal gestiegen.", "en": "As the table below shows, sales have risen every quarter.", "sv": "Som framgår av tabellen {0} har försäljningen ökat varje kvartal.", "gaps": [{"a": "nedan", "o": ["nedan", "nedanför", "nere", "nedre", "ner"], "w": "Verweis im Text („siehe unten“) → nedan."}], "note": ""}, {"lv": "C1", "de": "Sie parkte vor dem Laden, obwohl man dort nicht halten durfte.", "en": "She parked outside the shop, even though stopping there wasn't allowed.", "sv": "Hon parkerade {0} affären, trots att det var förbjudet att stanna där.", "gaps": [{"a": "utanför", "o": ["utanför", "ute", "utom", "utifrån", "ut"], "w": "Außerhalb von etwas (mit Bezugswort) → utanför."}], "note": ""}, {"lv": "C1", "de": "Leg die schweren Sachen ganz nach unten in die Kiste, damit die Gläser nicht kaputtgehen.", "en": "Put the heavy things at the very bottom of the box so the glasses don't break.", "sv": "Lägg de tunga sakerna {0} i lådan, så att glasen inte går sönder.", "gaps": [{"a": "nederst", "o": ["nederst", "nedre", "nere", "nedanför", "ner"], "w": "Ganz unten → nederst (Superlativ)."}], "note": ""}, {"lv": "C1", "de": "Wir wohnen in der Wohnung über dem Laden, deshalb riecht es jeden Morgen nach frischem Brot.", "en": "We live in the flat above the shop, so it smells of fresh bread every morning.", "sv": "Vi bor i lägenheten {0} affären, så det luktar nybakat bröd varje morgon.", "gaps": [{"a": "ovanför", "o": ["ovanför", "ovan", "uppe", "övre", "överst"], "w": "Oberhalb von etwas (mit Bezugswort) → ovanför."}], "note": ""}, {"lv": "C1", "de": "Er stand ganz vorne in der Schlange und bekam deshalb die besten Plätze.", "en": "He was right at the front of the queue, so he got the best seats.", "sv": "Han stod {0} i kön och fick därför de bästa platserna.", "gaps": [{"a": "främst", "o": ["främst", "främre", "framme", "framför", "fram"], "w": "Ganz vorne → främst (Superlativ)."}], "note": ""}, {"lv": "C1", "de": "Was hinter verschlossenen Türen passiert, werden wir nie erfahren.", "en": "We'll never know what goes on behind closed doors.", "sv": "Det som händer {0} stängda dörrar får vi aldrig veta.", "gaps": [{"a": "bakom", "o": ["bakom", "bak", "bakre", "bakifrån", "bakåt"], "w": "Hinter etwas (mit Bezugswort) → bakom."}], "note": ""}, {"lv": "C2", "de": "Sie wohnt auf der anderen Seite des Flusses, und jenseits davon gibt es nur Wald, so weit das Auge reicht.", "en": "She lives on the other side of the river, and beyond it there's nothing but forest as far as the eye can see.", "sv": "Hon bor på andra sidan älven, och {0} den finns bara skog så långt ögat når.", "gaps": [{"a": "bortom", "o": ["bortom"], "w": "Jenseits von etwas → bortom."}], "note": ""}, {"lv": "C2", "de": "Das Landesinnere ist dünn besiedelt, während die Küsten dicht bebaut sind.", "en": "The interior of the country is sparsely populated, while the coasts are densely built up.", "sv": "Landets {0} delar är glest befolkade, medan kusterna är tätt bebyggda.", "gaps": [{"a": "inre", "o": ["inre"], "w": "Adjektiv: die inneren Teile → inre."}], "note": ""}, {"lv": "C2", "de": "Er war nie außerhalb der Grenzen Europas gewesen, bis er dreißig wurde.", "en": "He'd never been outside Europe until he turned thirty.", "sv": "Han hade aldrig varit {0} Europas gränser förrän han fyllde trettio.", "gaps": [{"a": "utanför", "o": ["utanför"], "w": "Außerhalb von etwas → utanför."}], "note": ""}, {"lv": "C2", "de": "Sie lief noch einmal hinein, um die Tasche zu holen, die noch drinnen im Flur lag.", "en": "She ran back inside to fetch the bag that was still lying in the hall.", "sv": "Hon sprang {0} igen för att hämta väskan som låg kvar {1} i hallen.", "gaps": [{"a": "in", "o": ["in"], "w": "Bewegung hinein → in."}, {"a": "inne", "o": ["inne"], "w": "Wo lag die Tasche? Ort → inne."}], "note": ""}, {"lv": "C2", "de": "Wir gingen immer tiefer in den Wald hinein, bis wir die Straße nicht mehr hörten.", "en": "We went deeper and deeper into the forest until we could no longer hear the road.", "sv": "Vi gick längre och längre {0} i skogen tills vi inte hörde vägen längre.", "gaps": [{"a": "in", "o": ["in"], "w": "Bewegung hinein (längre in) → in."}], "note": ""}, {"lv": "C2", "de": "Der Bericht wurde sowohl von innen als auch von außen geprüft, von eigenen Mitarbeitenden und von externen Revisoren.", "en": "The report was reviewed both internally and externally, by our own staff and by outside auditors.", "sv": "Rapporten granskades både inifrån och {0}, av egna medarbetare och av externa revisorer.", "gaps": [{"a": "utifrån", "o": ["utifrån"], "w": "Von außen → utifrån."}], "note": ""}, {"lv": "C2", "de": "Er lehnte sich im Stuhl zurück und schloss die Augen, als ginge ihn der Rest der Sitzung nichts an.", "en": "He leaned back in his chair and closed his eyes, as if the rest of the meeting had nothing to do with him.", "sv": "Han lutade sig {0} i stolen och blundade, som om resten av mötet inte angick honom.", "gaps": [{"a": "bakåt", "o": ["bakåt"], "w": "Richtung nach hinten → bakåt."}], "note": ""}, {"lv": "C2", "de": "Je höher wir auf den Berg kamen, desto dünner wurde die Luft.", "en": "The higher up the mountain we got, the thinner the air became.", "sv": "Ju högre {0} på berget vi kom, desto tunnare blev luften.", "gaps": [{"a": "upp", "o": ["upp"], "w": "Bewegung nach oben (högre upp) → upp."}], "note": ""}, {"lv": "C2", "de": "Die Wohnung über uns steht seit Monaten leer, aber jetzt hören wir jede Nacht Schritte an der Decke.", "en": "The flat above us has been empty for months, but now we hear footsteps on the ceiling every night.", "sv": "Lägenheten {0} oss har stått tom i flera månader, men nu hör vi steg i taket varje natt.", "gaps": [{"a": "ovanför", "o": ["ovanför"], "w": "Oberhalb von etwas → ovanför."}], "note": ""}, {"lv": "C2", "de": "Sie hat sich von ganz hinten in der Schlange nach vorne gedrängelt, ohne dass jemand etwas sagte.", "en": "She pushed her way from the very back of the queue to the front without anyone saying a word.", "sv": "Hon trängde sig {0} från {1} i kön utan att någon sa något.", "gaps": [{"a": "fram", "o": ["fram"], "w": "Bewegung nach vorne → fram."}, {"a": "längst bak", "o": ["längst bak"], "w": "Ganz hinten → längst bak."}], "note": ""}];
+const HOD_CAT = {"här": "Ort (var?)", "där": "Ort (var?)", "var": "Ort (var?)", "inne": "Ort (var?)", "ute": "Ort (var?)", "uppe": "Ort (var?)", "nere": "Ort (var?)", "framme": "Ort (var?)", "bak": "Ort (var?)", "hemma": "Ort (var?)", "borta": "Ort (var?)", "hit": "Ziel (vart?)", "dit": "Ziel (vart?)", "vart": "Ziel (vart?)", "in": "Ziel (vart?)", "ut": "Ziel (vart?)", "upp": "Ziel (vart?)", "ner": "Ziel (vart?)", "ned": "Ziel (vart?)", "fram": "Ziel (vart?)", "hem": "Ziel (vart?)", "bort": "Ziel (vart?)", "härifrån": "Herkunft (varifrån?)", "därifrån": "Herkunft (varifrån?)", "varifrån": "Herkunft (varifrån?)", "inifrån": "Herkunft (varifrån?)", "utifrån": "Herkunft (varifrån?)", "uppifrån": "Herkunft (varifrån?)", "nerifrån": "Herkunft (varifrån?)", "nedifrån": "Herkunft (varifrån?)", "framifrån": "Herkunft (varifrån?)", "bakifrån": "Herkunft (varifrån?)", "hemifrån": "Herkunft (varifrån?)", "bortifrån": "Herkunft (varifrån?)", "hitåt": "Richtung (-åt)", "häråt": "Richtung (-åt)", "ditåt": "Richtung (-åt)", "däråt": "Richtung (-åt)", "vartåt": "Richtung (-åt)", "inåt": "Richtung (-åt)", "utåt": "Richtung (-åt)", "uppåt": "Richtung (-åt)", "neråt": "Richtung (-åt)", "nedåt": "Richtung (-åt)", "framåt": "Richtung (-åt)", "bakåt": "Richtung (-åt)", "hemåt": "Richtung (-åt)", "bortåt": "Richtung (-åt)", "inre": "Steigerungsform (-re/-st)", "innerst": "Steigerungsform (-re/-st)", "yttre": "Steigerungsform (-re/-st)", "ytterst": "Steigerungsform (-re/-st)", "övre": "Steigerungsform (-re/-st)", "överst": "Steigerungsform (-re/-st)", "nedre": "Steigerungsform (-re/-st)", "nederst": "Steigerungsform (-re/-st)", "främre": "Steigerungsform (-re/-st)", "främst": "Steigerungsform (-re/-st)", "bakre": "Steigerungsform (-re/-st)", "bakerst": "Steigerungsform (-re/-st)", "bortre": "Steigerungsform (-re/-st)", "borterst": "Steigerungsform (-re/-st)", "innanför": "Form mit Bezugswort (-för, -om)", "utanför": "Form mit Bezugswort (-för, -om)", "ovanför": "Form mit Bezugswort (-för, -om)", "nedanför": "Form mit Bezugswort (-för, -om)", "framför": "Form mit Bezugswort (-för, -om)", "bakom": "Form mit Bezugswort (-för, -om)", "bortom": "Form mit Bezugswort (-för, -om)", "hitom": "Form mit Bezugswort (-för, -om)", "inom": "Form mit Bezugswort (-för, -om)", "utom": "Form mit Bezugswort (-för, -om)", "ovan": "Verweis im Text (ovan/nedan)", "nedan": "Verweis im Text (ovan/nedan)", "längst bak": "Ort (var?)"};
+const HOD_FAM = {"här": ["här", "hit", "härifrån", "hitåt", "häråt", "hitom"], "där": ["där", "dit", "därifrån", "ditåt", "däråt"], "in": ["inne", "in", "inifrån", "inåt", "inre", "innerst", "innanför", "inom"], "ut": ["ute", "ut", "utifrån", "utåt", "yttre", "ytterst", "utanför", "utom"], "upp": ["uppe", "upp", "uppifrån", "uppåt", "övre", "överst", "ovanför", "ovan"], "ner": ["nere", "ner", "ned", "nerifrån", "nedifrån", "neråt", "nedåt", "nedre", "nederst", "nedanför", "nedan"], "fram": ["framme", "fram", "framifrån", "framåt", "främre", "främst", "framför"], "bak": ["bak", "bakifrån", "bakåt", "bakre", "bakerst", "bakom"], "hem": ["hemma", "hem", "hemifrån", "hemåt"], "bort": ["borta", "bort", "bortifrån", "bortåt", "bortre", "borterst", "bortom"]};
+const hodFam = w => Object.keys(HOD_FAM).find(f => HOD_FAM[f].indexOf(w) >= 0) || null;
+function hodExplain(g, box) {
+  const row = el('div', 'gqchain'); row.append(el('span', 'gqchip gqans', g.a), el('span', 'gqkind', '= ' + (HOD_CAT[g.a] || '')));
+  box.append(row, el('div', 'qwhy', g.w + (g.alt && g.alt.length ? ' Auch richtig: ' + g.alt.join(', ') + '.' : '')));
+}
+function hodNear(g, v) { const w = String(v).trim().toLowerCase(), f = hodFam(w); if (!f || f !== hodFam(g.a) || !HOD_CAT[w] || HOD_CAT[w] === HOD_CAT[g.a]) return ''; return 'Fast! „' + w + '“ ist ' + HOD_CAT[w] + '. Hier brauchst du ' + HOD_CAT[g.a] + '.'; }
+function hodHint(it, lv) { return it.h && (lv === 'A1' || lv === 'A2') && it.lv === lv ? 'Grundform: ' + it.h : ''; }
+const GQH = makeGQ({ key: 'h', view: 'Hod', title: 'Hit och dit', data: GQ_HOD, explain: hodExplain, near: hodNear, hint: hodHint, autoCheck: true, label: 'WAS IST GEFRAGT?' });
 
 // ---------- Partikelverben ----------
 const LS_PART = 'schwedisch-app-partikel-v1', LS_PLEARN = 'schwedisch-app-partikel-learn-v1', LS_PSTATS = 'schwedisch-app-partikel-stats-v1', LS_PSTATE = 'schwedisch-app-partikel-state-v1';
@@ -5249,11 +5321,11 @@ $('keDelete').addEventListener('click', () => {
 window.kReady = true; if (PD) kSetup();
 
 function showView(v) {
-  ['home', 'flash', 'sent', 'verb', 'work', 'quiz', 'stats', 'satz', 'part', 'form', 'adj', 'poss', 'pvk'].forEach(n => $('view' + n[0].toUpperCase() + n.slice(1)).classList.toggle('hidden', n !== v));
-  if (v === 'sent') renderSent(); else if (v === 'flash') renderFlash(); else if (v === 'verb') renderVerb(); else if (v === 'work') renderWork(); else if (v === 'quiz') renderQuiz(); else if (v === 'stats') renderStats(); else if (v === 'satz') renderSatz(); else if (v === 'part') renderPart(); else if (v === 'form') renderForm(); else if (v === 'adj') GQJ.render(); else if (v === 'poss') GQO.render(); else if (v === 'pvk') renderPvk(); else renderHome();
+  ['home', 'flash', 'sent', 'verb', 'work', 'quiz', 'stats', 'satz', 'part', 'form', 'adj', 'poss', 'hod', 'pvk'].forEach(n => $('view' + n[0].toUpperCase() + n.slice(1)).classList.toggle('hidden', n !== v));
+  if (v === 'sent') renderSent(); else if (v === 'flash') renderFlash(); else if (v === 'verb') renderVerb(); else if (v === 'work') renderWork(); else if (v === 'quiz') renderQuiz(); else if (v === 'stats') renderStats(); else if (v === 'satz') renderSatz(); else if (v === 'part') renderPart(); else if (v === 'form') renderForm(); else if (v === 'adj') GQJ.render(); else if (v === 'poss') GQO.render(); else if (v === 'hod') GQH.render(); else if (v === 'pvk') renderPvk(); else renderHome();
   window.scrollTo(0, 0);
 }
-const activeView = () => (!$('viewSent').classList.contains('hidden') ? 'sent' : !$('viewFlash').classList.contains('hidden') ? 'flash' : !$('viewVerb').classList.contains('hidden') ? 'verb' : !$('viewWork').classList.contains('hidden') ? 'work' : !$('viewQuiz').classList.contains('hidden') ? 'quiz' : !$('viewStats').classList.contains('hidden') ? 'stats' : !$('viewSatz').classList.contains('hidden') ? 'satz' : !$('viewPart').classList.contains('hidden') ? 'part' : !$('viewForm').classList.contains('hidden') ? 'form' : !$('viewAdj').classList.contains('hidden') ? 'adj' : !$('viewPoss').classList.contains('hidden') ? 'poss' : !$('viewPvk').classList.contains('hidden') ? 'pvk' : 'home');
+const activeView = () => (!$('viewSent').classList.contains('hidden') ? 'sent' : !$('viewFlash').classList.contains('hidden') ? 'flash' : !$('viewVerb').classList.contains('hidden') ? 'verb' : !$('viewWork').classList.contains('hidden') ? 'work' : !$('viewQuiz').classList.contains('hidden') ? 'quiz' : !$('viewStats').classList.contains('hidden') ? 'stats' : !$('viewSatz').classList.contains('hidden') ? 'satz' : !$('viewPart').classList.contains('hidden') ? 'part' : !$('viewForm').classList.contains('hidden') ? 'form' : !$('viewAdj').classList.contains('hidden') ? 'adj' : !$('viewPoss').classList.contains('hidden') ? 'poss' : !$('viewHod').classList.contains('hidden') ? 'hod' : !$('viewPvk').classList.contains('hidden') ? 'pvk' : 'home');
 ['RUM', 'TID', 'OVR'].forEach(s => $('goF' + s).addEventListener('click', () => openFlashSet(s)));
 $('goSent').addEventListener('click', () => showView('sent'));
 $('backF').addEventListener('click', () => showView('home'));
@@ -5273,8 +5345,8 @@ document.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') swipeS.commit('known'); else if (e.key === 'ArrowLeft') swipeS.commit('again');
   } else if (v === 'quiz') {
     if (e.key === 'Enter' || e.key === ' ') { if (qAnswered) { e.preventDefault(); $('qNext').click(); } } else if (/^[1-4]$/.test(e.key)) { const b = document.querySelector('#qChoices button[data-n="' + e.key + '"]'); if (b && !qAnswered) b.click(); }
-  } else if ((v === 'adj' || v === 'poss') && !typing) {
-    (v === 'adj' ? GQJ : GQO).keydown(e);
+  } else if ((v === 'adj' || v === 'poss' || v === 'hod') && !typing) {
+    (v === 'adj' ? GQJ : v === 'poss' ? GQO : GQH).keydown(e);
   } else if (v === 'part' && pState.tab === 3) {
     if (e.key === 'Enter' || e.key === ' ') { if (pAnswered) { e.preventDefault(); $('pNext').click(); } } else if (/^[1-4]$/.test(e.key)) { const b = document.querySelector('#pOpts button[data-n="' + e.key + '"]'); if (b && !pAnswered) b.click(); }
   } else if (v === 'pvk' && !typing) {
