@@ -242,7 +242,8 @@
   .sinfo:empty { display: none; }
   @keyframes shake { 0%,100% { transform: translateX(0); } 15% { transform: translateX(-10px); } 30% { transform: translateX(9px); } 45% { transform: translateX(-7px); } 60% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
   .shake { animation: shake .45s; }
-  .controls.kbar { position: fixed; left: 12px; right: 12px; z-index: 55; margin: 0; padding: 6px; border-radius: 18px; background: var(--bg); box-shadow: 0 -2px 12px rgba(19,41,61,0.12); }
+  .controls.kbar { position: fixed; left: 12px; right: 12px; z-index: 55; margin: 0; padding: 4px; border-radius: 16px; background: transparent; box-shadow: none; }
+  .controls.kbar button { padding-top: 10px; padding-bottom: 10px; box-shadow: 0 2px 10px rgba(19,41,61,0.18); }
   .kcard .pspk { width: 40px; height: 40px; min-height: 40px; }
   .kcard .pspk svg { width: 18px; height: 18px; }
   .pspk.loading { animation: kblink .7s ease-in-out infinite alternate; }
@@ -1286,7 +1287,7 @@ document.addEventListener('input', e => {
   const v = tnorm(inp.value);
   inp.classList.remove('tp-ok', 'tp-bad');
   if (typeHint && v && !inp.dataset.nohint) inp.classList.add(ans.some(a => tnorm(a).indexOf(v) === 0) ? 'tp-ok' : 'tp-bad');
-  if (v && ans.some(a => tnorm(a).trim() === v.trim())) {
+  if (v && !inp.dataset.noadv && ans.some(a => tnorm(a).trim() === v.trim())) {
     const box = inp.closest('.scard') || inp.parentElement; if (!box) return;
     const all = [].slice.call(box.querySelectorAll('input')).filter(x => !x.disabled && x.offsetParent !== null);
     const nx = all.slice(all.indexOf(inp) + 1).find(x => !x.value.trim());
@@ -1309,9 +1310,12 @@ document.addEventListener('input', e => {
     let barTop = vv.offsetTop + vv.height;
     if (bar) { barTop -= bar.offsetHeight + 6; bar.style.top = barTop + 'px'; }
     if (!scroll) return;
-    const r = a.getBoundingClientRect(), top = vv.offsetTop + 8;
+    const blk = a.closest('.ssv, .qsv, [id$="Sv"]'), rb = blk ? blk.getBoundingClientRect() : null, ra = a.getBoundingClientRect();
+    const card = a.closest('.scard, .qcard, .card'), hn = card && card.querySelector('.gqhint'), rh = hn && hn.offsetParent !== null ? hn.getBoundingClientRect() : null;
+    const lo = Math.max(rb ? rb.bottom : 0, rh ? rh.bottom : 0, ra.bottom);
+    const r = rb && lo - rb.top < (barTop - vv.offsetTop) * 0.6 ? { top: Math.min(rb.top, ra.top), bottom: lo } : ra, top = vv.offsetTop + 8;
     let dy = 0;
-    if (r.bottom > barTop - 12) dy = r.bottom - (barTop - 12);
+    if (r.bottom > barTop - 20) dy = r.bottom - (barTop - 20);
     if (r.top - dy < top + 40) dy = r.top - top - 40;
     if (Math.abs(dy) > 4) { window.scrollBy(0, dy); if (bar) requestAnimationFrame(() => { bar.style.top = (vv.offsetTop + vv.height - bar.offsetHeight - 6) + 'px'; }); }
   }
@@ -1319,7 +1323,7 @@ document.addEventListener('input', e => {
   vv.addEventListener('resize', () => later(true));
   vv.addEventListener('scroll', () => fit(false));
   window.addEventListener('scroll', () => { if (bar) fit(false); }, { passive: true });
-  document.addEventListener('focusin', e => { if (e.target && e.target.tagName === 'INPUT') { setTimeout(() => fit(true), 120); setTimeout(() => fit(true), 450); } });
+  document.addEventListener('focusin', e => { if (e.target && e.target.tagName === 'INPUT') { setTimeout(() => fit(true), 120); setTimeout(() => fit(true), 450); setTimeout(() => fit(true), 900); } });
   document.addEventListener('focusout', () => setTimeout(() => { if (!document.activeElement || document.activeElement.tagName !== 'INPUT') { document.body.classList.remove('kbd'); release(); } }, 200));
 })();
 function renderSoundToggle() { const b = $('soundToggle'); b.textContent = soundOn ? 'An' : 'Aus'; b.setAttribute('aria-pressed', String(soundOn)); const m = $('kMute'); if (m) { m.textContent = soundOn ? '🔊' : '🔇'; m.setAttribute('aria-label', soundOn ? 'Ton ausschalten' : 'Ton einschalten'); m.setAttribute('aria-pressed', String(!soundOn)); } }
@@ -2919,7 +2923,7 @@ function renderQuiz() {
   const typed = qLevel >= 2;
   if (typed) { g.className = ''; g.textContent = ''; const inp = document.createElement('input'); inp.className = 'blank'; inp.id = 'qTypeIn'; inp.type = 'text'; ['autocomplete', 'autocapitalize', 'autocorrect'].forEach(x => inp.setAttribute(x, 'off')); inp.spellcheck = false; inp.setAttribute('enterkeyhint', 'done'); inp.setAttribute('aria-label', 'Fehlende Präposition'); inp.dataset.ans = JSON.stringify([q.ans]); inp.style.width = Math.max(6, q.ans.length + 2) + 'ch';
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); qTypeCheck(); } });
-    inp.addEventListener('input', () => { if (inp.value.trim().toLowerCase() === q.ans.toLowerCase()) setTimeout(() => { if (!qAnswered && inp.isConnected) qTypeCheck(); }, 250); });
+    inp.dataset.nohint = '1'; inp.dataset.noadv = '1';
     g.appendChild(inp); }
   $('qTypeRow').classList.toggle('hidden', !typed); $('qChars').classList.toggle('hidden', !typed);
   $('qCard').className = 'scard qcard'; $('qFeed').textContent = ''; $('qFeed').className = 'sfeed'; $('qInfo').textContent = '';
@@ -4461,6 +4465,7 @@ function makeGQ(cfg) {
       if (mode === 'type' && st === undefined) {
         const inp = document.createElement('input'); inp.className = 'blank gqin'; inp.dataset.gi = String(gi); inp.type = 'text'; ['autocomplete', 'autocapitalize', 'autocorrect'].forEach(x => inp.setAttribute(x, 'off')); inp.spellcheck = false; inp.setAttribute('enterkeyhint', 'done'); inp.setAttribute('aria-label', 'Lücke ' + (gi + 1));
         inp.style.width = Math.max(7, g.a.length + 2) + 'ch'; inp.dataset.ans = JSON.stringify([g.a].concat(g.alt || []));
+        if (cfg.quiet) { inp.dataset.nohint = '1'; inp.dataset.noadv = '1'; }
         if (cfg.autoCheck) inp.addEventListener('input', () => { const all = [].slice.call(document.querySelectorAll('#' + k + 'Sv input')); if (all.length && all.every(x => okv(x.value, cur.it.gaps[Number(x.dataset.gi)]))) setTimeout(() => { if (!done && all.every(x => x.isConnected)) check(); }, 250); });
         inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const all = [].slice.call(document.querySelectorAll('#' + k + 'Sv input')); const n = all.indexOf(inp); if (n < all.length - 1) all[n + 1].focus(); else check(); } });
         inp.addEventListener('focus', () => { cur.lastInput = inp; });
@@ -4575,7 +4580,7 @@ function hodExplain(g, box) {
 }
 function hodNear(g, v) { const w = String(v).trim().toLowerCase(), f = hodFam(w); if (!f || f !== hodFam(g.a) || !HOD_CAT[w] || HOD_CAT[w] === HOD_CAT[g.a]) return ''; return 'Fast! „' + w + '“ ist ' + HOD_CAT[w] + '. Hier brauchst du ' + HOD_CAT[g.a] + '.'; }
 function hodHint(it, lv) { return it.h && (lv === 'A1' || lv === 'A2') && it.lv === lv ? 'Grundform: ' + it.h : ''; }
-const GQH = makeGQ({ key: 'h', view: 'Hod', title: 'Hit och dit', data: GQ_HOD, explain: hodExplain, near: hodNear, hint: hodHint, autoCheck: true, label: 'WAS IST GEFRAGT?' });
+const GQH = makeGQ({ key: 'h', view: 'Hod', title: 'Hit och dit', data: GQ_HOD, explain: hodExplain, near: hodNear, hint: hodHint, quiet: true, label: 'WAS IST GEFRAGT?' });
 
 // ---------- Partikelverben ----------
 const LS_PART = 'schwedisch-app-partikel-v1', LS_PLEARN = 'schwedisch-app-partikel-learn-v1', LS_PSTATS = 'schwedisch-app-partikel-stats-v1', LS_PSTATE = 'schwedisch-app-partikel-state-v1';
