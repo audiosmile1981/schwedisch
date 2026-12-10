@@ -43,7 +43,9 @@
   h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
   .modebtn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--surface); color: var(--ink); font-weight: 700; font-size: .85rem; box-shadow: var(--shadow); }
   :root[data-mode="moon"] .modebtn { background: #F2F5F8; color: #13293D; }
-  .modebtn svg { width: 16px; height: 16px; }
+  .modebtn svg { width: 20px; height: 20px; }
+  .headbtns { display: flex; gap: 8px; } .headbtns .modebtn { width: 44px; justify-content: center; padding: 0; }
+  #modeToggle svg { width: 18px; height: 18px; vertical-align: middle; }
   .streakbox { background: var(--hero-bg); color: var(--hero-ink); border-radius: 22px; padding: 14px 16px; margin: 0 0 12px; }
   .streaktop { display: flex; align-items: center; gap: 12px; }
   .flame { width: 34px; height: 34px; flex: none; color: var(--yellow); }
@@ -552,7 +554,6 @@
 </div></div>
 <div id="goalScreen" role="dialog" aria-modal="true" aria-label="Einstellungen"><button class="gx" id="goalX" aria-label="Einstellungen schließen">✕</button><div class="gbox"><h2>Einstellungen</h2>
   <div class="gsec">VORLESESTIMME</div>
-  <p class="gnote">Ohne Schlüssel liest die iPhone-Stimme. Mit deinem Google-Schlüssel (derselbe wie in Affärssvenska) liest eine professionelle KI-Stimme. Jeder Satz wird einmal erzeugt und dann auf dem Gerät gespeichert. Der Schlüssel bleibt nur auf diesem Gerät.</p>
   <input class="ttsin" id="ttsKey" type="text" name="tts-key-noauto" data-lpignore="true" data-1p-ignore="true" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Google-Cloud-Schlüssel (AIza…)" aria-label="Google-Cloud-Schlüssel">
   <select class="ttsin" id="ttsVoice" aria-label="Stimme wählen"></select>
   <button class="ttsbtn" id="ttsTry">▶ Hörprobe</button>
@@ -571,7 +572,7 @@
   <div class="grow"><span>Fehlt da was?</span><span class="step"><button id="gRm" aria-label="weniger">−</button><b id="gRv">10</b><button id="gRp" aria-label="mehr">+</button></span></div>
   <div class="grow"><span>Partikelverben</span><span class="step"><button id="gPm" aria-label="weniger">−</button><b id="gPv">10</b><button id="gPp" aria-label="mehr">+</button></span></div>
   <div class="grow"><span>Partikelverben-Flashcards</span><span class="step"><button id="gKm" aria-label="weniger">−</button><b id="gKv">10</b><button id="gKp" aria-label="mehr">+</button></span></div>
-  <p class="gnote">Ein Tag zählt für deinen Streak, sobald du mindestens eines der Ziele erreichst. Jede Bewertung (gewusst oder nochmal) zählt als eine geübte Karte – nur bei den Partikelverben-Flashcards zählen gewusste Karten.</p>
+  <p class="gnote">Ein Tag zählt für deinen Streak, sobald du mindestens eines der Ziele erreichst.</p>
   <div class="gsec">SYNCHRONISIERUNG</div>
   <p class="gnote" id="syncStatus"></p>
   <div class="grow"><span>Konto</span><button class="tgl" id="syncBtn">Anmelden</button></div>
@@ -622,13 +623,13 @@
 <div class="wrap">
   <div class="syncbanner hidden" id="syncBanner"><span>Neue Daten von deinem anderen Gerät</span><button class="primary" id="syncReload">Übernehmen</button></div>
   <div id="viewHome">
-    <div class="homehead"><h1>Schwedisch</h1><button class="modebtn" id="modeBtn" type="button"></button></div>
+    <div class="homehead"><h1>Schwedisch</h1><span class="headbtns"><button class="modebtn" id="modeBtn" type="button"></button><button class="modebtn" id="goalsBtn" type="button" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button></span></div>
     <div class="streakbox">
       <div class="streaktop"><svg class="flame" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c.9 3.2 4.6 5.4 4.6 10a4.6 4.6 0 0 1-9.2 0c0-2.3 1.2-3.7 2.3-4.6.1 2 1 3.2 2.3 3.4-.6-3.4-.7-5.8 0-8.8z"></path></svg><div><div class="streakmain" id="streakMain"></div><div class="streakbest" id="streakBest"></div></div></div>
       <div class="dots" id="weekDots" role="img" aria-label="Die letzten sieben Tage"></div>
       <div class="streaknote" id="streakNote"></div>
     </div>
-    <div class="arrangebar hidden" id="arrangeBar"><span>Kacheln verschieben: gedrückt halten und ziehen</span><button class="primary" id="arrangeDone">Fertig</button></div>
+    <div class="arrangebar hidden" id="arrangeBar"><span></span><button class="primary" id="arrangeDone">Fertig</button></div>
     <div class="tiles" id="tiles">
       <button class="bigbtn" id="goFRUM" data-set="RUM"><span class="tilehead"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg></span><span class="kick">PRÄP</span></span><span class="bt">Flashcards Raum</span><span class="bs" id="homeFRUMSub"></span><span class="tbar"><span id="homeFRUMBar"></span></span></button>
       <button class="bigbtn" id="goFTID" data-set="TID"><span class="tilehead"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></span><span class="kick">PRÄP</span></span><span class="bt">Flashcards Zeit</span><span class="bs" id="homeFTIDSub"></span><span class="tbar"><span id="homeFTIDBar"></span></span></button>
@@ -647,7 +648,7 @@
       <button class="bigbtn" id="goPart"><span class="tilehead"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path></svg></span><span class="kick">VERBEN</span></span><span class="bt">Partikelverben</span><span class="bs" id="homePSub"></span><span class="tbar"><span id="homePBar"></span></span></button>
       <button class="bigbtn" id="goPvk"><span class="tilehead"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"></path><path d="M12 13c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"></path><path d="M12 11c0-3 2.5-5 6-5 0 3-2.5 5-6 5z"></path><path d="M6 21h12"></path></svg></span><span class="kick">VERBEN</span></span><span class="bt">Partikelverben-Flashcards</span><span class="bs" id="homeKSub"></span><span class="tbar"><span id="homeKBar"></span></span></button>
     </div>
-    <div class="homefoot"><button id="goalsBtn">Einstellungen</button><button id="loadBtn">Karten laden</button><button id="dataBtn">Daten sichern</button></div>
+    <div class="homefoot"><button id="loadBtn">Karten laden</button><button id="dataBtn">Daten sichern</button></div>
     <div class="save-note" id="saveNote" aria-live="polite"></div>
     <p class="footnote" id="syncLine">Fortschritt wird auf diesem Gerät gespeichert.</p>
   </div>
@@ -1059,8 +1060,8 @@ const MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 const isMoon = () => document.documentElement.getAttribute('data-mode') === 'moon';
 function renderMode() {
   const moon = isMoon(), b = document.getElementById('modeBtn'), t = document.getElementById('modeToggle');
-  if (b) { b.innerHTML = (moon ? SUN_SVG : MOON_SVG) + (moon ? 'Daylight' : 'Moonlight'); b.setAttribute('aria-label', moon ? 'Zu Daylight wechseln' : 'Zu Moonlight wechseln'); }
-  if (t) { t.textContent = moon ? 'Moonlight' : 'Daylight'; t.setAttribute('aria-pressed', String(moon)); }
+  if (b) { b.innerHTML = moon ? SUN_SVG : MOON_SVG; b.setAttribute('aria-label', moon ? 'Zu Daylight wechseln' : 'Zu Moonlight wechseln'); }
+  if (t) { t.innerHTML = moon ? MOON_SVG : SUN_SVG; t.setAttribute('aria-label', moon ? 'Moonlight' : 'Daylight'); t.setAttribute('aria-pressed', String(moon)); }
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', moon ? '#173F69' : '#F2F5F8');
 }
 function setMode(moon) {
@@ -1340,7 +1341,7 @@ function renderHome() {
   $('streakMain').textContent = info.cur > 0 ? info.cur + (info.cur === 1 ? ' Tag' : ' Tage') + ' in Folge' : 'Noch kein Streak';
   $('streakBest').textContent = info.best > 0 ? 'Rekord: ' + info.best + (info.best === 1 ? ' Tag' : ' Tage') : '';
   if (info.todayDone) $('streakNote').textContent = 'Heute geschafft ✓ Dein Streak lebt.';
-  else $('streakNote').textContent = 'Für den heutigen Streak-Tag: noch ' + Math.max(0, v.gf - v.f) + ' Präpositions-Flashcards, ' + Math.max(0, v.gs - v.s) + ' Präpositionssätze, ' + Math.max(0, v.gq - v.q) + ' Quiz-Sätze, ' + Math.max(0, v.gv - v.v) + ' Verb-Flashcards, ' + Math.max(0, v.gw - v.w) + ' Verbsätze, ' + Math.max(0, v.gx - v.x) + ' Verben mit allen Formen, ' + Math.max(0, v.gb - v.b) + ' Satzbau-Aufgaben, ' + Math.max(0, v.gj - v.j) + ' Adjektiv/Adverb, ' + Math.max(0, v.go - v.o) + ' hans/sin, ' + Math.max(0, v.gh - v.h) + ' Hit och dit, ' + Math.max(0, v.gr - v.r) + ' Fehlt da was?, ' + Math.max(0, v.gk - v.k) + ' Partikelverb-Karten oder ' + Math.max(0, v.gp - v.p) + ' Partikelverben.';
+  else $('streakNote').textContent = '';
   const dots = $('weekDots'); dots.textContent = '';
   for (let k = 6; k >= 0; k--) {
     const d = addDays(-k), [y, m, dd] = d.split('-').map(Number), wrap = document.createElement('div'); wrap.className = 'dayc';
